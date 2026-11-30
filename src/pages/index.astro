@@ -29,6 +29,8 @@ const latest = [
 ]
   .sort((a, b) => b.date.getTime() - a.date.getTime())
   .slice(0, 3);
+const showFeatured = featured.length > 0 || site.designPreview;
+const showUpdates = latest.length > 0 || site.designPreview;
 ---
 
 <Base>
@@ -53,7 +55,7 @@ const latest = [
         <div class="ref-actions">
           <a
             class="ref-button ref-button-orange"
-            href={projects.length ? "/projects/" : site.designPreview ? "#projects" : "/now/"}
+            href={site.designPreview && !projects.length ? "#projects" : "/projects/"}
           >
             Explore projects <span aria-hidden="true">→</span>
           </a>
@@ -65,107 +67,100 @@ const latest = [
       </div>
     </section>
     <div class="ref-content">
-      <div class="ref-main-row">
-        {(featured.length > 0 || site.designPreview) && (
-          <section id="projects" class="ref-projects">
-            <SectionTitle title="Featured projects" />
-            <div class="ref-project-grid">
-              {featured.length
-                ? featured.map((project) => <ProjectCard project={project} />)
-                : demoProjects.map((project) => (
-                    <button
-                      class="ref-project demo-trigger"
-                      type="button"
-                      data-title={project.title}
-                      data-description={project.description}
-                    >
-                      <h3>{project.title}</h3>
-                      <div class="ref-project-frame">
-                        <div class="ref-project-inner">
-                          <Art scene={project.scene} />
-                          <div class="ref-project-copy">
-                            <p>{project.description}</p>
-                            <span class="demo-label">Demo</span>
-                            <span class="ref-card-arrow" aria-hidden="true">
-                              →
-                            </span>
+      {(showFeatured || showUpdates) && (
+        <div class:list={["ref-main-row", { "single-column": showFeatured !== showUpdates }]}>
+          {showFeatured && (
+            <section id="projects" class="ref-projects">
+              <SectionTitle title="Featured projects" />
+              <div class="ref-project-grid">
+                {featured.length
+                  ? featured.map((project) => <ProjectCard project={project} />)
+                  : demoProjects.map((project) => (
+                      <button
+                        class="ref-project demo-trigger"
+                        type="button"
+                        data-title={project.title}
+                        data-description={project.description}
+                      >
+                        <h3>{project.title}</h3>
+                        <div class="ref-project-frame">
+                          <div class="ref-project-inner">
+                            <Art scene={project.scene} />
+                            <div class="ref-project-copy">
+                              <p>{project.description}</p>
+                              <span class="demo-label">Demo</span>
+                              <span class="ref-card-arrow" aria-hidden="true">
+                                →
+                              </span>
+                            </div>
                           </div>
                         </div>
+                      </button>
+                    ))}
+              </div>
+            </section>
+          )}
+          {showUpdates && (
+            <section id="updates" class="ref-updates">
+              <SectionTitle title="Latest updates" />
+              <div class="ref-updates-list">
+                {latest.length ? (
+                  latest.map((item) => (
+                    <a class="ref-update" href={item.url}>
+                      <span class="ref-update-icon" aria-hidden="true">
+                        ↗
+                      </span>
+                      <Art scene="notebook" />
+                      <div>
+                        <h3>{item.title}</h3>
+                        <p>{item.description}</p>
                       </div>
+                      <span class="ref-update-arrow" aria-hidden="true">
+                        →
+                      </span>
+                    </a>
+                  ))
+                ) : (
+                  demoUpdates.map((update) => (
+                    <button
+                      class="ref-update demo-trigger"
+                      type="button"
+                      data-title={update.title}
+                      data-description={update.description}
+                    >
+                      <span class:list={["ref-update-icon", update.icon]} aria-hidden="true">
+                        {update.icon === "video" ? (
+                          <svg viewBox="0 0 32 28">
+                            <rect x="1" y="3" width="30" height="22" rx="6" fill="#ef1313" />
+                            <path d="m13 8 10 6-10 6Z" fill="white" />
+                          </svg>
+                        ) : update.icon === "book" ? (
+                          <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.5">
+                            <path d="M16 6C11 2 6 3 2 4v22c5-2 10-1 14 3 4-4 9-5 14-3V4c-4-1-9-2-14 2Zm0 0v23" />
+                          </svg>
+                        ) : (
+                          <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.7">
+                            <path d="m10 7-8 9 8 9m12-18 8 9-8 9m-4-22-5 26" />
+                          </svg>
+                        )}
+                      </span>
+                      <Art scene={update.scene} />
+                      <div class="ref-update-copy">
+                        <h3>{update.title}</h3>
+                        <p>{update.description}</p>
+                        <span class="demo-label">Demo</span>
+                      </div>
+                      <span class="ref-update-arrow" aria-hidden="true">
+                        →
+                      </span>
                     </button>
-                  ))}
-            </div>
-          </section>
-        )}
-        <section id="updates" class="ref-updates">
-          <SectionTitle
-            title={latest.length || site.designPreview ? "Latest updates" : "On the workbench"}
-          />
-          <div class="ref-updates-list">
-            {latest.length ? (
-              latest.map((item) => (
-                <a class="ref-update" href={item.url}>
-                  <span class="ref-update-icon" aria-hidden="true">
-                    ↗
-                  </span>
-                  <Art scene="notebook" />
-                  <div>
-                    <h3>{item.title}</h3>
-                    <p>{item.description}</p>
-                  </div>
-                  <span class="ref-update-arrow" aria-hidden="true">
-                    →
-                  </span>
-                </a>
-              ))
-            ) : site.designPreview ? (
-              demoUpdates.map((update) => (
-                <button
-                  class="ref-update demo-trigger"
-                  type="button"
-                  data-title={update.title}
-                  data-description={update.description}
-                >
-                  <span class:list={["ref-update-icon", update.icon]} aria-hidden="true">
-                    {update.icon === "video" ? (
-                      <svg viewBox="0 0 32 28">
-                        <rect x="1" y="3" width="30" height="22" rx="6" fill="#ef1313" />
-                        <path d="m13 8 10 6-10 6Z" fill="white" />
-                      </svg>
-                    ) : update.icon === "book" ? (
-                      <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.5">
-                        <path d="M16 6C11 2 6 3 2 4v22c5-2 10-1 14 3 4-4 9-5 14-3V4c-4-1-9-2-14 2Zm0 0v23" />
-                      </svg>
-                    ) : (
-                      <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.7">
-                        <path d="m10 7-8 9 8 9m12-18 8 9-8 9m-4-22-5 26" />
-                      </svg>
-                    )}
-                  </span>
-                  <Art scene={update.scene} />
-                  <div class="ref-update-copy">
-                    <h3>{update.title}</h3>
-                    <p>{update.description}</p>
-                    <span class="demo-label">Demo</span>
-                  </div>
-                  <span class="ref-update-arrow" aria-hidden="true">
-                    →
-                  </span>
-                </button>
-              ))
-            ) : (
-              <a href="/now/" class="ref-update ref-now">
-                <Art scene="notebook" />
-                <div>
-                  <h3>{now.title}</h3>
-                  <p>{now.description}</p>
-                </div>
-                <span aria-hidden="true">→</span>
-              </a>
-            )}
-          </div>
-        </section>
-      </div>
+                  ))
+                )}
+              </div>
+            </section>
+          )}
+        </div>
+      )}
       <div class:list={["ref-bottom-row", { "without-companies": !site.designPreview }]}>
         {site.designPreview && (
           <section id="companies" class="ref-companies">
@@ -224,9 +219,6 @@ const latest = [
         This is illustrative content from the design reference, not a published project, company or
         update. It will be replaced with real content before launch.
       </p>
-      <a class="ref-button ref-button-orange" href="/now/">
-        See what’s actually in progress →
-      </a>
     </dialog>
   )}
 </Base>

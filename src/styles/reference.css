@@ -214,6 +214,9 @@ body {
 	grid-template-columns: 1.3fr 1fr;
 	gap: 25px;
 }
+.ref-main-row.single-column {
+	grid-template-columns: 1fr;
+}
 .section-heading {
 	gap: 0;
 	margin: 0 0 19px;
