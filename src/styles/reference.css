@@ -445,10 +445,6 @@ body {
 .ref-update:hover:before {
 	background: #fff9ee;
 }
-.ref-now {
-	grid-template-columns: 100px 1fr 20px;
-	padding: 10px;
-}
 .ref-bottom-row {
 	display: grid;
 	grid-template-columns: 1fr 1.05fr;
@@ -1058,10 +1054,6 @@ body {
 	}
 	.demo-dialog {
 		padding: 25px;
-	}
-	.demo-dialog .ref-button {
-		font-size: 13px;
-		white-space: normal;
 	}
 }
 /* White lettering on orange ribbons, with sufficient contrast for bold display type. */

@@ -30,7 +30,7 @@ References must match an existing project's filename without extension. Content 
 
 ## Initial content
 
-The reference project and company names appear only as explicitly labelled design examples in the temporary preview. Set DESIGN_PREVIEW=false to hide them. SITE_INDEXABLE=true always hides them. They are not content collection entries, never appear in RSS, and their buttons explain that they are examples. The first workbench entry describes building this actual site. About copy is introductory draft copy; review it before permanent-domain launch. Contact currently points to the verified public GitHub profile, with no inferred personal email address.
+The reference project and company names appear only as explicitly labelled design examples in the temporary preview. Set DESIGN_PREVIEW=false to hide them. SITE_INDEXABLE=true always hides them. They are not content collection entries, never appear in RSS, and their buttons explain that they are examples. About copy is introductory draft copy; review it before permanent-domain launch. Contact currently points to the verified public GitHub profile, with no inferred personal email address.
 
 The homepage uses generated artwork matching the supplied reference: a warm workshop, plant, homelab, spacecraft, notebook, landscape and gear. The image sheet is optimized to WebP and displayed as CSS crops. The original generated PNG remains outside the repository.
 
