@@ -1,7 +1,7 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "./fixtures.mjs";
 
-const publicPages = ["/", "/now/", "/about/", "/projects/", "/journal/"];
+const publicPages = ["/", "/about/", "/projects/", "/journal/"];
 const contentPages = ["/projects/test-project/", "/journal/test-article/"];
 
 for (const width of [375, 768, 1280, 1440]) {

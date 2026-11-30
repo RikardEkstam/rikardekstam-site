@@ -20,7 +20,6 @@ In restricted environments, use `ASTRO_TELEMETRY_DISABLED=1` and an npm cache un
 | Project | `src/content/projects/` | Project page and project listing. `featured: true` includes it on the homepage, ordered by `order`. |
 | Article | `src/content/journal/` | Journal page, latest notes and RSS. Optional `project` links it to a project. |
 | Short update | `src/content/updates/` | The referenced project's log, latest notes and RSS. `project` is required. |
-| Current focus | `src/data/now.ts` | Homepage workbench and Now page. Update the date manually. |
 
 Project status is one of `exploring`, `building`, `released`, `paused`. Put project images in `public/images/`, then specify `image: /images/name.webp` and a meaningful `imageAlt`. Links use `{ label, url }` and must be HTTP(S).
 
