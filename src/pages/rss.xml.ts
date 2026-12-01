@@ -4,7 +4,8 @@ import { entryUrl, publishedContent } from "../lib/content";
 
 export async function GET(context: APIContext) {
 	const { entries } = await publishedContent();
-	if (!context.site) throw new Error("Astro RSS requires a configured site URL.");
+	if (!context.site)
+		throw new Error("Astro RSS requires a configured site URL.");
 	return rss({
 		title: "Rikard Ekstam — In progress",
 		description: "Technical notes and project updates from the workbench.",

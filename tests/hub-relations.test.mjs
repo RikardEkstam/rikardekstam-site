@@ -60,13 +60,19 @@ test("drafts and mixed public/draft direct references remain unpublished", () =>
 	assert.equal(isPublishedEntry(all[0], ids), true);
 	assert.equal(isPublishedEntry(entry("draft", { draft: true }), ids), false);
 	assert.equal(
-		isPublishedEntry(entry("mixed", { projects: [ref("p"), ref("draft-project")] }), ids),
+		isPublishedEntry(
+			entry("mixed", { projects: [ref("p"), ref("draft-project")] }),
+			ids,
+		),
 		false,
 	);
 	assert.equal(isPublishedEntry(entry("global"), ids), true);
 });
 test("preserves journal and project log links and chooses canonical standalone and YouTube URLs", () => {
-	assert.equal(entryUrl(entry("article", { type: "article" })), "/journal/article/");
+	assert.equal(
+		entryUrl(entry("article", { type: "article" })),
+		"/journal/article/",
+	);
 	assert.equal(entryUrl(all[0]), "/projects/p/#update-a");
 	assert.equal(entryUrl(all[3]), "/updates/d/");
 	for (const type of ["video", "short"]) {
@@ -74,6 +80,9 @@ test("preserves journal and project log links and chooses canonical standalone a
 			entryUrl(entry(type, { type, externalUrl: "https://youtu.be/example" })),
 			"https://youtu.be/example",
 		);
-		assert.throws(() => entryUrl(entry(type, { type })), /Missing external URL/);
+		assert.throws(
+			() => entryUrl(entry(type, { type })),
+			/Missing external URL/,
+		);
 	}
 });

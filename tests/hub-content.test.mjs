@@ -55,11 +55,28 @@ test("all entry types and mixed draft relations render safely across hub views",
 		assert.match(ip, /Test short video/);
 		assert.match(project, /Test long video/);
 		assert.doesNotMatch(project, /Test short video/);
-		assert.doesNotMatch(journal, /Test long video|Test short video|Standalone test post/);
-		for (const html of [home, company, ip, project, post, feed, journal, sitemap]) {
-			assert.doesNotMatch(html, /Secret (company|mixed) marker|secret-company|secret-mixed/);
+		assert.doesNotMatch(
+			journal,
+			/Test long video|Test short video|Standalone test post/,
+		);
+		for (const html of [
+			home,
+			company,
+			ip,
+			project,
+			post,
+			feed,
+			journal,
+			sitemap,
+		]) {
+			assert.doesNotMatch(
+				html,
+				/Secret (company|mixed) marker|secret-company|secret-mixed/,
+			);
 		}
-		await assert.rejects(access(join(dist, "companies/secret-company/index.html")));
+		await assert.rejects(
+			access(join(dist, "companies/secret-company/index.html")),
+		);
 		await assert.rejects(access(join(dist, "updates/secret-mixed/index.html")));
 		await put(
 			"entries",
