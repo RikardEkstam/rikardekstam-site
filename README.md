@@ -66,11 +66,6 @@ Run `npx playwright install chromium` once, then `npm run test:browser`. The sui
 
 Use `npm run test:browser -- --project=preview` or `--project=production` to run one mode. Set `PREVIEW_URL` to a deployed design preview to test it instead of building locally. Set `PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH` to use an existing Chromium-based browser.
 
-## Reusable agent skills
+## Agent instructions
 
-Two portable skills capture the workflows developed for this site:
-
-- [reference-faithful-ui](.agents/skills/reference-faithful-ui/SKILL.md): implement or correct a UI against a supplied design reference, including responsive and tall-viewport behavior.
-- [astro-static-release](.agents/skills/astro-static-release/SKILL.md): verify static content publication, push source to GitHub and release to the intended Vercel project.
-
-Each folder contains a `SKILL.md` with name and description metadata plus supporting references. In clients that discover repository skills from `.agents/skills`, invoke them with `$reference-faithful-ui` or `$astro-static-release`. Otherwise, ask the agent to read the linked `SKILL.md` explicitly. To reuse them in another repository, copy the complete skill folder into that repository's `.agents/skills/`. These files are repository-local skills, not globally installed ChatGPT plugins.
+See [AGENTS.md](AGENTS.md) for project constraints and verification instructions.
