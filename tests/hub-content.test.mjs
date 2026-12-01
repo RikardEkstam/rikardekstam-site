@@ -52,9 +52,15 @@ test("all entry types and mixed draft relations render safely across hub views",
 		assert.match(home, /Test short video/);
 		assert.match(home, /Standalone test post/);
 		assert.match(post, /Standalone body/);
-		assert.match(feed, /youtube\.com\/watch\?v=AAAAAAAAAAA/);
-		assert.match(feed, /youtube\.com\/shorts\/BBBBBBBBBBB/);
-		assert.match(feed, /\/updates\/standalone-post\//);
+		assert.match(
+			feed,
+			/<link>https:\/\/www\.youtube\.com\/watch\?v=AAAAAAAAAAA<\/link>/,
+		);
+		assert.match(
+			feed,
+			/<link>https:\/\/www\.youtube\.com\/shorts\/BBBBBBBBBBB<\/link>/,
+		);
+		assert.match(feed, /<link>https:\/\/test\.example\/updates\/standalone-post\/<\/link>/);
 		assert.equal((feed.match(/<item>/g) || []).length, 5);
 		assert.equal((company.match(/id="update-test-video"/g) || []).length, 1);
 		assert.match(ip, /Test short video/);
