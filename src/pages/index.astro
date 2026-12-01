@@ -2,7 +2,7 @@
 import Base from "../layouts/Base.astro";
 import Stripes from "../components/Stripes.astro";
 import SectionTitle from "../components/SectionTitle.astro";
-import ProjectCard from "../components/ProjectCard.astro";
+import FeaturedProjectCard from "../components/FeaturedProjectCard.astro";
 import Art from "../components/Art.astro";
 import BrandIcon from "../components/BrandIcon.astro";
 import { publishedContent, entryUrl, hubUrl } from "../lib/content";
@@ -65,7 +65,7 @@ const showUpdates = latest.length > 0 || site.designPreview;
               <SectionTitle title="Featured projects" />
               <div class="ref-project-grid">
                 {featured.length
-                  ? featured.map((project) => <ProjectCard project={project} />)
+                  ? featured.map((project) => <FeaturedProjectCard project={project} />)
                   : demoProjects.map((project) => (
                       <button
                         class="ref-project demo-trigger"

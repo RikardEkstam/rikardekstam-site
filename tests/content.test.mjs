@@ -47,6 +47,8 @@ test("published MDX, related updates, RSS and draft exclusion work end to end", 
 		await build();
 		const home = await read("index.html");
 		assert.match(home, /Published test project/);
+		assert.match(home, /class="ref-project ref-project-published"/);
+		assert.match(home, /class="ref-project-frame"/);
 		assert.match(home, /Published test article/);
 		assert.match(home, /Published test update/);
 		const article = await read("journal/test-article/index.html");

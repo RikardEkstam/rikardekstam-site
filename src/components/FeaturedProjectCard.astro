@@ -1,0 +1,79 @@
+---
+import type { CollectionEntry } from "astro:content";
+import Art from "./Art.astro";
+
+interface Props {
+  project: CollectionEntry<"projects">;
+}
+const { project } = Astro.props;
+---
+<a class="ref-project ref-project-published" href={`/projects/${project.id}/`}>
+  <h3>{project.data.title}</h3>
+  <div class="ref-project-frame">
+    <div class="ref-project-inner">
+      {project.data.image ? (
+        <div class="brand-art featured-project-image">
+          <img
+            src={project.data.image}
+            alt={project.data.imageAlt ?? ""}
+            width="640"
+            height="400"
+            loading="lazy"
+          />
+        </div>
+      ) : (
+        <Art scene="notebook" />
+      )}
+      <div class="ref-project-copy">
+        <p>{project.data.description}</p>
+        <span class="ref-card-arrow" aria-hidden="true">→</span>
+      </div>
+    </div>
+  </div>
+</a>
+
+<style>
+  /* Keep the original featured-card silhouette and typography, but let long
+     real project titles occupy additional lines without escaping the card. */
+  .ref-project-published {
+    display: flex;
+    flex-direction: column;
+    padding-top: 0;
+  }
+  .ref-project-published h3 {
+    position: relative;
+    top: auto;
+    left: auto;
+    align-self: flex-start;
+    max-width: calc(100% - 22px);
+    margin: 0 11px -18px;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  .ref-project-published .ref-project-frame {
+    display: flex;
+    flex: 1;
+  }
+  .ref-project-published .ref-project-inner {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-width: 0;
+  }
+  .ref-project-published .ref-project-copy {
+    flex: 1;
+    overflow-wrap: anywhere;
+  }
+  .featured-project-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    padding: 3px 6%;
+  }
+  @media (max-width: 760px) {
+    .ref-project-published h3 {
+      max-width: calc(100% - 14px);
+      margin: 0 7px -12px;
+    }
+  }
+</style>
