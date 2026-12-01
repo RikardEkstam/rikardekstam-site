@@ -78,7 +78,7 @@ test("published MDX, related updates, RSS and draft exclusion work end to end", 
 		assert.equal((feed.match(/<item>/g) || []).length, 2);
 		assert.match(
 			feed,
-			/https:\/\/test.example\/projects\/test-project\/#update-test-update/,
+			/<link>https:\/\/test\.example\/projects\/test-project\/#update-test-update<\/link>/,
 		);
 		const sitemap = await read("sitemap-0.xml");
 		for (const document of [home, article, feed, sitemap])
