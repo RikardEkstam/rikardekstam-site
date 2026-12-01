@@ -125,7 +125,7 @@ function isYouTubeUrl(value: string) {
 const entries = defineCollection({
 	loader: loader("entries"),
 	schema: z
-		.object({
+		.strictObject({
 			...base,
 			type: z.enum(["article", "video", "short", "post"]),
 			date: z.coerce.date(),
@@ -142,6 +142,7 @@ const entries = defineCollection({
 		.refine(
 			(data) => {
 				if (data.type !== "video" && data.type !== "short") return true;
+				if (data.draft && !data.externalUrl) return true;
 				return Boolean(data.externalUrl && isYouTubeUrl(data.externalUrl));
 			},
 			{ message: "Videos and Shorts need a valid HTTPS YouTube URL." },

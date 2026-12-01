@@ -33,6 +33,11 @@ test("all entry types and mixed draft relations render safely across hub views",
 			"secret-mixed.md",
 			"---\ntitle: Secret mixed marker\ndescription: Hidden\ntype: post\ndate: 2026-01-08\ndraft: false\nprojects: [test-project]\ncompanies: [secret-company]\n---\nPrivate fixture.",
 		);
+		await put(
+			"entries",
+			"draft-video.md",
+			"---\ntitle: Secret video draft marker\ndescription: Draft without URL\ntype: video\ndate: 2026-01-09\ndraft: true\n---\nUnfinished.",
+		);
 		await build();
 		const read = (path) => readFile(join(dist, path), "utf8");
 		const home = await read("index.html");
@@ -71,7 +76,7 @@ test("all entry types and mixed draft relations render safely across hub views",
 		]) {
 			assert.doesNotMatch(
 				html,
-				/Secret (company|mixed) marker|secret-company|secret-mixed/,
+				/Secret (company|mixed|video draft) marker|secret-company|secret-mixed|draft-video/,
 			);
 		}
 		await assert.rejects(
@@ -82,6 +87,21 @@ test("all entry types and mixed draft relations render safely across hub views",
 			"entries",
 			"broken-video.md",
 			"---\ntitle: Broken video\ndescription: Missing URL\ntype: video\ndate: 2026-01-05\ndraft: false\n---\nBroken.",
+		);
+		await assert.rejects(build(), (error) => error.code === 1);
+	}));
+
+test("legacy singular project references are rejected rather than silently published", async () =>
+	withSiteFixture(async ({ put, build }) => {
+		await put(
+			"projects",
+			"draft-project.md",
+			"---\ntitle: Draft project\ndescription: Hidden\nstatus: building\n---\nDraft.",
+		);
+		await put(
+			"entries",
+			"legacy-post.md",
+			"---\ntitle: Hidden legacy post\ndescription: Old reference syntax\ntype: post\ndate: 2026-01-01\ndraft: false\nproject: draft-project\n---\nMust not publish.",
 		);
 		await assert.rejects(build(), (error) => error.code === 1);
 	}));
