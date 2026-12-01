@@ -1,0 +1,6 @@
+---
+import HubIndex from "../../components/HubIndex.astro";
+import { publishedContent } from "../../lib/content";
+const { ip } = await publishedContent();
+---
+<HubIndex title="IP" lead="The brands, stories and worlds I am developing." hubs={ip} />

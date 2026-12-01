@@ -17,15 +17,22 @@ In restricted environments, use `ASTRO_TELEMETRY_DISABLED=1` and an npm cache un
 
 | Content | Location | Result |
 | --- | --- | --- |
-| Project | `src/content/projects/` | Project page and project listing. `featured: true` includes it on the homepage, ordered by `order`. |
-| Article | `src/content/journal/` | Journal page, latest notes and RSS. Optional `project` links it to a project. |
-| Short update | `src/content/updates/` | The referenced project's log, latest notes and RSS. `project` is required. |
+| Project | `src/content/projects/` | Project hub and index; featured projects on homepage. |
+| Company | `src/content/companies/` | Company hub and index. |
+| IP | `src/content/ip/` | IP hub and index. |
+| Article | `src/content/entries/` | `type: article`; journal page, latest updates, RSS and related hubs. |
+| Video / Short | `src/content/entries/` | `type: video` or `short`; HTTPS YouTube URL required. |
+| Post | `src/content/entries/` | `type: post`; project log or standalone update page; latest updates and RSS. |
 
 Project status is one of `exploring`, `building`, `released`, `paused`. Put project images in `public/images/`, then specify `image: /images/name.webp` and a meaningful `imageAlt`. Links use `{ label, url }` and must be HTTP(S).
 
 Articles support headings, fenced code with language highlighting, images, tables and trusted MDX components. Use `##` and `###` for the table of contents; the template provides the page's H1. MDX is executable source: review imports and components just as you review code. The site does not accept visitor-submitted MDX.
 
-References must match an existing project's filename without extension. Content attached to a draft project stays unpublished even when its own `draft` is false. Drafts produce no page, RSS item, sitemap entry or homepage card. Empty collections hide their navigation and homepage sections. Direct visits to empty indexes show an honest empty state.
+Entries use optional arrays `projects`, `companies`, and `ip` referencing filename slugs. Projects may define `companyRelations` (company, role) and `ipRelations` (ip, role). Company project-log inheritance is limited to operated-by, developed-by and published-by. IP inheritance is limited to explicit project/IP relations. Parent-company and IP-owner relations never propagate entries automatically. All references are validated; duplicate references are rejected. Entries with any direct draft hub reference remain unpublished, even if the entry itself is marked public. Draft hubs and their relations are excluded from public pages. Never put secrets in a public repo. Empty collections hide navigation and sections; direct empty index visits have honest empty states.
+
+Articles retain `/journal/{id}/`. Posts with projects use the first project in the declared array as their canonical link, `/projects/{id}/#update-{entry-id}`; they appear on all related project logs. Keep array order stable after publication. Posts without projects use `/updates/{id}/`. Videos and Shorts link directly to YouTube. The content is stored once and sorted/deduplicated in published views.
+
+Migration: move journal files to entries, add type: article and replace project with projects: [slug] when present. Move updates to entries, add type: post and replace project with projects: [slug]. Preserve filenames, dates, drafts and project anchor IDs; resolve collisions before moving anything. The inspected deployment had empty legacy collections; check for any locally authored legacy content before merging. Roll back via Git after reviewing the diff; do not reset unrelated changes.
 
 ## Initial content
 

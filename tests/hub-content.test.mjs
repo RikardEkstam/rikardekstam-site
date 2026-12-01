@@ -1,0 +1,70 @@
+import assert from "node:assert/strict";
+import { access, readFile } from "node:fs/promises";
+import { join } from "node:path";
+import { test } from "node:test";
+import { addPublishedContent, withSiteFixture } from "./site-fixture.mjs";
+
+// Full Astro integration: deliberately isolated fixtures, never publish real data.
+test("all entry types and mixed draft relations render safely across hub views", async () =>
+	withSiteFixture(async ({ dist, put, build }) => {
+		await addPublishedContent(put);
+		await put(
+			"companies",
+			"secret-company.md",
+			"---\ntitle: Secret company marker\ndescription: Hidden\nstatus: active\nkind: legal-entity\npersonalRole: Developer\ndraft: true\n---\nPrivate fixture.",
+		);
+		await put(
+			"entries",
+			"test-video.md",
+			"---\ntitle: Test long video\ndescription: Video fixture\ntype: video\ndate: 2026-01-05\ndraft: false\nexternalUrl: https://www.youtube.com/watch?v=AAAAAAAAAAA\nprojects: [test-project]\ncompanies: [test-company]\n---\n",
+		);
+		await put(
+			"entries",
+			"test-short.md",
+			"---\ntitle: Test short video\ndescription: Short fixture\ntype: short\ndate: 2026-01-06\ndraft: false\nexternalUrl: https://www.youtube.com/shorts/BBBBBBBBBBB\nip: [test-ip]\n---\n",
+		);
+		await put(
+			"entries",
+			"standalone-post.md",
+			"---\ntitle: Standalone test post\ndescription: Post fixture\ntype: post\ndate: 2026-01-07\ndraft: false\ncompanies: [test-company]\n---\nStandalone body.",
+		);
+		await put(
+			"entries",
+			"secret-mixed.md",
+			"---\ntitle: Secret mixed marker\ndescription: Hidden\ntype: post\ndate: 2026-01-08\ndraft: false\nprojects: [test-project]\ncompanies: [secret-company]\n---\nPrivate fixture.",
+		);
+		await build();
+		const read = (path) => readFile(join(dist, path), "utf8");
+		const home = await read("index.html");
+		const company = await read("companies/test-company/index.html");
+		const ip = await read("ip/test-ip/index.html");
+		const project = await read("projects/test-project/index.html");
+		const post = await read("updates/standalone-post/index.html");
+		const feed = await read("rss.xml");
+		const journal = await read("journal/index.html");
+		const sitemap = await read("sitemap-0.xml");
+		assert.match(home, /Test long video/);
+		assert.match(home, /Test short video/);
+		assert.match(home, /Standalone test post/);
+		assert.match(post, /Standalone body/);
+		assert.match(feed, /youtube\.com\/watch\?v=AAAAAAAAAAA/);
+		assert.match(feed, /youtube\.com\/shorts\/BBBBBBBBBBB/);
+		assert.match(feed, /\/updates\/standalone-post\//);
+		assert.equal((feed.match(/<item>/g) || []).length, 5);
+		assert.equal((company.match(/id="update-test-video"/g) || []).length, 1);
+		assert.match(ip, /Test short video/);
+		assert.match(project, /Test long video/);
+		assert.doesNotMatch(project, /Test short video/);
+		assert.doesNotMatch(journal, /Test long video|Test short video|Standalone test post/);
+		for (const html of [home, company, ip, project, post, feed, journal, sitemap]) {
+			assert.doesNotMatch(html, /Secret (company|mixed) marker|secret-company|secret-mixed/);
+		}
+		await assert.rejects(access(join(dist, "companies/secret-company/index.html")));
+		await assert.rejects(access(join(dist, "updates/secret-mixed/index.html")));
+		await put(
+			"entries",
+			"broken-video.md",
+			"---\ntitle: Broken video\ndescription: Missing URL\ntype: video\ndate: 2026-01-05\ndraft: false\n---\nBroken.",
+		);
+		await assert.rejects(build(), (error) => error.code === 1);
+	}));

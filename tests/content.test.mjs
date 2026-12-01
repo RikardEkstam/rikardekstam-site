@@ -30,19 +30,19 @@ test("published MDX, related updates, RSS and draft exclusion work end to end", 
 			"---\ntitle: Secret project marker\ndescription: Not published\nstatus: exploring\n---\nDraft.",
 		);
 		await put(
-			"journal",
+			"entries",
 			"private-article.md",
-			"---\ntitle: Secret article marker\ndescription: Not published\ndate: 2026-01-02\ndraft: true\n---\nDraft.",
+			"---\ntype: article\ntitle: Secret article marker\ndescription: Not published\ndate: 2026-01-02\ndraft: true\n---\nDraft.",
 		);
 		await put(
-			"journal",
+			"entries",
 			"private-dependent.md",
-			"---\ntitle: Secret dependent marker\ndescription: Not published\ndate: 2026-01-03\ndraft: false\nproject: private-project\n---\nDraft project.",
+			"---\ntype: article\ntitle: Secret dependent marker\ndescription: Not published\ndate: 2026-01-03\ndraft: false\nprojects: [private-project]\n---\nDraft project.",
 		);
 		await put(
-			"updates",
+			"entries",
 			"private-update.md",
-			"---\ntitle: Secret update marker\ndescription: Not published\ndate: 2026-01-05\ndraft: false\nproject: private-project\n---\nDraft project.",
+			"---\ntype: post\ntitle: Secret update marker\ndescription: Not published\ndate: 2026-01-05\ndraft: false\nprojects: [private-project]\n---\nDraft project.",
 		);
 		await build();
 		const home = await read("index.html");
@@ -61,6 +61,19 @@ test("published MDX, related updates, RSS and draft exclusion work end to end", 
 			await read("projects/test-project/index.html"),
 			/Update body marker/,
 		);
+		const company = await read("companies/test-company/index.html");
+		const ip = await read("ip/test-ip/index.html");
+		for (const hub of [company, ip]) {
+			assert.match(hub, /Published test project/);
+			assert.equal((hub.match(/id="update-test-update"/g) || []).length, 1);
+			assert.match(hub, /Published test article/);
+			assert.doesNotMatch(
+				hub,
+				/Secret |private-project|private-article|private-dependent|private-update/,
+			);
+		}
+		assert.match(home, /href="\/companies\/test-company\/"/);
+		assert.match(home, /href="\/ip\/test-ip\/"/);
 		const feed = await read("rss.xml");
 		assert.equal((feed.match(/<item>/g) || []).length, 2);
 		assert.match(
@@ -100,9 +113,9 @@ test("published MDX, related updates, RSS and draft exclusion work end to end", 
 			/Sitemap: https:\/\/rikardekstam.com\/sitemap-index.xml/,
 		);
 		await put(
-			"updates",
+			"entries",
 			"broken-update.md",
-			"---\ntitle: Broken\ndescription: Invalid reference\ndate: 2026-01-01\ndraft: false\nproject: missing-project\n---\nBroken.",
+			"---\ntype: post\ntitle: Broken\ndescription: Invalid reference\ndate: 2026-01-01\ndraft: false\nprojects: [missing-project]\n---\nBroken.",
 		);
 		await assert.rejects(build(), (error) => error.code === 1);
 	}));

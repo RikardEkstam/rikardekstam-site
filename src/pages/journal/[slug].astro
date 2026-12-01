@@ -1,12 +1,12 @@
 ---
 import { render } from "astro:content";
 import Base from "../../layouts/Base.astro";
-import { publishedContent, formatDate } from "../../lib/content";
+import { publishedContent, formatDate, hubsForEntry, hubUrl } from "../../lib/content";
 export async function getStaticPaths() {
-  const { journal } = await publishedContent();
-  return journal.map((article) => ({ params: { slug: article.id }, props: { article } }));
+  const content = await publishedContent();
+  return content.journal.map((article) => ({ params: { slug: article.id }, props: { article, hubs: hubsForEntry(article, content) } }));
 }
-const { article } = Astro.props;
+const { article, hubs } = Astro.props;
 const { Content, headings } = await render(article);
 const toc = headings.filter((h) => h.depth === 2 || h.depth === 3);
 ---
@@ -40,11 +40,9 @@ const toc = headings.filter((h) => h.depth === 2 || h.depth === 3);
     <div class="article-grid">
       <article class="prose article-body">
         <Content />
-        {article.data.project && (
-          <p>
-            <a href={`/projects/${article.data.project.id}/`}>Explore the related project →</a>
-          </p>
-        )}
+        {hubs.map((hub) => (
+          <p><a href={hubUrl(hub)}>{hub.collection === "projects" ? "Explore the related project" : "Explore the related hub"}: {hub.data.title} →</a></p>
+        ))}
       </article>
       {toc.length > 0 && (
         <aside class="toc">
