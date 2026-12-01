@@ -60,7 +60,10 @@ test("all entry types and mixed draft relations render safely across hub views",
 			feed,
 			/<link>https:\/\/www\.youtube\.com\/shorts\/BBBBBBBBBBB<\/link>/,
 		);
-		assert.match(feed, /<link>https:\/\/test\.example\/updates\/standalone-post\/<\/link>/);
+		assert.match(
+			feed,
+			/<link>https:\/\/test\.example\/updates\/standalone-post\/<\/link>/,
+		);
 		assert.equal((feed.match(/<item>/g) || []).length, 5);
 		assert.equal((company.match(/id="update-test-video"/g) || []).length, 1);
 		assert.match(ip, /Test short video/);
