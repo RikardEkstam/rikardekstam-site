@@ -4,7 +4,7 @@ A static personal site built with Astro, TypeScript, Markdown and MDX. English c
 
 ## Develop
 
-Use Node 24 and npm. `npm ci`, then `npm run dev`. Run `npm run verify` before publishing. `npm run build` produces `dist/`.
+Use Node 26 LTS and npm (`.nvmrc`; use `nvm use 26` if using a compatible version manager). `npm ci`, then `npm run dev`. Run `npm run verify` before publishing. `npm run build` produces `dist/`.
 
 In restricted environments, use `ASTRO_TELEMETRY_DISABLED=1` and an npm cache under a writable directory, for example `npm ci --cache /tmp/rikard-npm-cache`.
 
@@ -44,7 +44,7 @@ The secondary-page illustrative workspace image is from [Unsplash](https://unspl
 
 ## GitHub and Vercel
 
-Repository: public `RikardEkstam/rikardekstam-site`; branch `main`, as created by the owner. The initial Vercel releases were uploaded directly; a Git push does not by itself establish automatic deployments. To enable them, connect this repo to the existing Vercel project with the Astro preset, Node 24, install command `npm ci`, build command `npm run build`, output `dist`. Once connected and configured, non-main branches can create previews and main can publish the temporary production address.
+Repository: public `RikardEkstam/rikardekstam-site`; branch `main`, as created by the owner. The initial Vercel releases were uploaded directly. The existing Vercel project is now connected to this repository; use the Astro preset, Node 26, install command `npm ci`, build command `npm run build`, output `dist`. Once connected and configured, non-main branches can create previews and main can publish the temporary production address.
 
 The Actions workflow runs type checks, a static build, isolated content integration tests and Chromium browser tests. Configure its `verify` check as required on main when repository settings are available. Verify the Vercel Git connection before relying on automatic deployments; no deployment token belongs in this repo.
 
