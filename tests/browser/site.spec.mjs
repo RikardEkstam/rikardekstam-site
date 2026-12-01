@@ -41,10 +41,7 @@ for (const width of [375, 768, 1280, 1440]) {
 				await expect(featured.locator(".ref-project-inner")).toBeVisible();
 				await expect(featured.locator(".brand-art img")).toBeVisible();
 				await expect(featured.locator(".ref-project-copy")).toBeVisible();
-				await expect(featured.locator("h3")).toHaveCSS(
-					"white-space",
-					"normal",
-				);
+				await expect(featured.locator("h3")).toHaveCSS("white-space", "normal");
 				await expect(featured.locator(".ref-project-inner")).toHaveCSS(
 					"background-color",
 					"rgb(36, 35, 33)",
