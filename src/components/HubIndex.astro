@@ -1,0 +1,15 @@
+---
+import Base from "../layouts/Base.astro";
+import { hubUrl, type Hub } from "../lib/content";
+interface Props { title: string; lead: string; hubs: Hub[]; }
+const { title, lead, hubs } = Astro.props;
+---
+<Base title={title} noindex={!hubs.length}>
+  <div class="page-wrap interior">
+    <header class="page-intro"><p class="eyebrow">IN PROGRESS</p><h1>{title}.</h1><p class="lead">{lead}</p></header>
+    {hubs.length ? <div class="project-grid">{hubs.map(hub => <a class="project-card" href={hubUrl(hub)}>
+      {hub.data.image && <img src={hub.data.image} alt={hub.data.imageAlt ?? ""} width="640" height="400" loading="lazy" />}
+      <div class="project-body"><span class="eyebrow">{hub.data.status}</span><h2>{hub.data.title}</h2><p>{hub.data.description}</p><span class="text-link">Explore ↗</span></div>
+    </a>)}</div> : <div class="empty-state"><h2>More to come.</h2><p>There are no published hubs here yet.</p><a class="button primary" href="/">Back to home ↗</a></div>}
+  </div>
+</Base>

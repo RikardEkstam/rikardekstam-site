@@ -24,8 +24,8 @@ const {
   date,
   noindex = false,
 } = Astro.props;
-const { projects, journal, updates } = await publishedContent();
-const hasFeed = journal.length + updates.length > 0;
+const { projects, journal, companies, ip, entries } = await publishedContent();
+const hasFeed = entries.length > 0;
 const path = Astro.url.pathname;
 const pageTitle = title ? `${title} — Rikard Ekstam` : site.title;
 const canonical = new URL(path, Astro.site);
@@ -41,7 +41,7 @@ const nav = [
     : site.designPreview
       ? [{ href: "/#updates", label: "Journal" }]
       : []),
-  ...(site.designPreview
+  ...(site.designPreview || companies.length || ip.length
     ? [{ href: "/#companies", label: "Companies & IP" }]
     : []),
   { href: "/about/", label: "About" },

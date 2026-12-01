@@ -1,0 +1,10 @@
+---
+import HubDetail from "../../components/HubDetail.astro";
+import { publishedContent, entriesFor, relatedHubs } from "../../lib/content";
+export async function getStaticPaths() {
+  const content = await publishedContent();
+  return content.ip.map(hub => ({ params: { slug: hub.id }, props: { hub, entries: entriesFor(hub, content), related: relatedHubs(hub, content) } }));
+}
+const { hub, entries, related } = Astro.props;
+---
+<HubDetail {hub} {entries} {related} />

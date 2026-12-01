@@ -4,7 +4,7 @@ A static personal site built with Astro, TypeScript, Markdown and MDX. English c
 
 ## Develop
 
-Use Node 24 and npm. `npm ci`, then `npm run dev`. Run `npm run verify` before publishing. `npm run build` produces `dist/`.
+Use Node 26 LTS and npm (`.nvmrc`; use `nvm use 26` if using a compatible version manager). `npm ci`, then `npm run dev`. Run `npm run verify` before publishing. `npm run build` produces `dist/`.
 
 In restricted environments, use `ASTRO_TELEMETRY_DISABLED=1` and an npm cache under a writable directory, for example `npm ci --cache /tmp/rikard-npm-cache`.
 
@@ -17,15 +17,22 @@ In restricted environments, use `ASTRO_TELEMETRY_DISABLED=1` and an npm cache un
 
 | Content | Location | Result |
 | --- | --- | --- |
-| Project | `src/content/projects/` | Project page and project listing. `featured: true` includes it on the homepage, ordered by `order`. |
-| Article | `src/content/journal/` | Journal page, latest notes and RSS. Optional `project` links it to a project. |
-| Short update | `src/content/updates/` | The referenced project's log, latest notes and RSS. `project` is required. |
+| Project | `src/content/projects/` | Project hub and index; featured projects on homepage. |
+| Company | `src/content/companies/` | Company hub and index. |
+| IP | `src/content/ip/` | IP hub and index. |
+| Article | `src/content/entries/` | `type: article`; journal page, latest updates, RSS and related hubs. |
+| Video / Short | `src/content/entries/` | `type: video` or `short`; HTTPS YouTube URL required. |
+| Post | `src/content/entries/` | `type: post`; project log or standalone update page; latest updates and RSS. |
 
 Project status is one of `exploring`, `building`, `released`, `paused`. Put project images in `public/images/`, then specify `image: /images/name.webp` and a meaningful `imageAlt`. Links use `{ label, url }` and must be HTTP(S).
 
 Articles support headings, fenced code with language highlighting, images, tables and trusted MDX components. Use `##` and `###` for the table of contents; the template provides the page's H1. MDX is executable source: review imports and components just as you review code. The site does not accept visitor-submitted MDX.
 
-References must match an existing project's filename without extension. Content attached to a draft project stays unpublished even when its own `draft` is false. Drafts produce no page, RSS item, sitemap entry or homepage card. Empty collections hide their navigation and homepage sections. Direct visits to empty indexes show an honest empty state.
+Entries use optional arrays `projects`, `companies`, and `ip` referencing filename slugs. Projects may define `companyRelations` (company, role) and `ipRelations` (ip, role). Company project-log inheritance is limited to operated-by, developed-by and published-by. IP inheritance is limited to explicit project/IP relations. Parent-company and IP-owner relations never propagate entries automatically. All references are validated; duplicate references and unknown entry fields (including the legacy singular `project`) are rejected. Draft videos may omit the URL until publication; supplied URLs must be valid. Entries with any direct draft hub reference remain unpublished, even if the entry itself is marked public. Draft hubs and their relations are excluded from public pages. Never put secrets in a public repo. Empty collections hide navigation and sections; direct empty index visits have honest empty states.
+
+Articles retain `/journal/{id}/`. Posts with projects use the first project in the declared array as their canonical link, `/projects/{id}/#update-{entry-id}`; they appear on all related project logs. Keep array order stable after publication. Posts without projects use `/updates/{id}/`. Videos and Shorts link directly to YouTube. The content is stored once and sorted/deduplicated in published views.
+
+Migration: move journal files to entries, add type: article and replace project with projects: [slug] when present. Move updates to entries, add type: post and replace project with projects: [slug]. Preserve filenames, dates, drafts and project anchor IDs; resolve collisions before moving anything. The inspected deployment had empty legacy collections; check for any locally authored legacy content before merging. Roll back via Git after reviewing the diff; do not reset unrelated changes.
 
 ## Initial content
 
@@ -37,7 +44,7 @@ The secondary-page illustrative workspace image is from [Unsplash](https://unspl
 
 ## GitHub and Vercel
 
-Repository: public `RikardEkstam/rikardekstam-site`; branch `main`, as created by the owner. The initial Vercel releases were uploaded directly; a Git push does not by itself establish automatic deployments. To enable them, connect this repo to the existing Vercel project with the Astro preset, Node 24, install command `npm ci`, build command `npm run build`, output `dist`. Once connected and configured, non-main branches can create previews and main can publish the temporary production address.
+Repository: public `RikardEkstam/rikardekstam-site`; branch `main`, as created by the owner. The initial Vercel releases were uploaded directly. The existing Vercel project is now connected to this repository; use the Astro preset, Node 26, install command `npm ci`, build command `npm run build`, output `dist`. Once connected and configured, non-main branches can create previews and main can publish the temporary production address.
 
 The Actions workflow runs type checks, a static build, isolated content integration tests and Chromium browser tests. Configure its `verify` check as required on main when repository settings are available. Verify the Vercel Git connection before relying on automatic deployments; no deployment token belongs in this repo.
 

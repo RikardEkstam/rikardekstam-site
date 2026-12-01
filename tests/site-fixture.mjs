@@ -23,7 +23,7 @@ export async function withSiteFixture(use) {
 				filter: (source) => source !== content,
 			});
 		}
-		for (const collection of ["projects", "journal", "updates"]) {
+		for (const collection of ["projects", "companies", "ip", "entries"]) {
 			await mkdir(join(dir, "src", "content", collection), { recursive: true });
 		}
 		const put = (folder, name, text) =>
@@ -52,18 +52,28 @@ export async function withSiteFixture(use) {
 
 export async function addPublishedContent(put) {
 	await put(
+		"companies",
+		"test-company.md",
+		"---\ntitle: Published test company\ndescription: A test company\nstatus: active\nkind: legal-entity\npersonalRole: Developer\ndraft: false\n---\nCompany fixture.",
+	);
+	await put(
+		"ip",
+		"test-ip.md",
+		"---\ntitle: Published test IP\ndescription: A test IP\nstatus: development\nkind: brand\ndraft: false\n---\nIP fixture.",
+	);
+	await put(
 		"projects",
 		"test-project.md",
-		"---\ntitle: Published test project\ndescription: A test project\nstatus: building\nfeatured: true\ndraft: false\nimage: /images/workspace.jpg\nimageAlt: Plants and a laptop in a bright workspace\n---\n## The idea\nA published project.",
+		"---\ntitle: Published test project\ndescription: A test project\nstatus: building\ncompanyRelations: [{company: test-company, role: developed-by}]\nipRelations: [{ip: test-ip, role: develops}]\nfeatured: true\ndraft: false\nimage: /images/workspace.jpg\nimageAlt: Plants and a laptop in a bright workspace\n---\n## The idea\nA published project.",
 	);
 	await put(
-		"journal",
+		"entries",
 		"test-article.mdx",
-		'---\ntitle: Published test article\ndescription: Article description\ndate: 2026-01-01\ndraft: false\nproject: test-project\n---\n## Working code\n\n```ts\nconst answer = 42;\n```\n\n<div data-mdx-test="yes">An MDX component</div>',
+		'---\ntype: article\ntitle: Published test article\ndescription: Article description\ndate: 2026-01-01\ndraft: false\nprojects: [test-project]\n---\n## Working code\n\n```ts\nconst answer = 42;\n```\n\n<div data-mdx-test="yes">An MDX component</div>',
 	);
 	await put(
-		"updates",
+		"entries",
 		"test-update.md",
-		"---\ntitle: Published test update\ndescription: Update description\ndate: 2026-01-04\ndraft: false\nproject: test-project\n---\nUpdate body marker.",
+		"---\ntype: post\ntitle: Published test update\ndescription: Update description\ndate: 2026-01-04\ndraft: false\nprojects: [test-project]\n---\nUpdate body marker.",
 	);
 }

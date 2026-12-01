@@ -1,8 +1,20 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "./fixtures.mjs";
 
-const publicPages = ["/", "/about/", "/projects/", "/journal/"];
-const contentPages = ["/projects/test-project/", "/journal/test-article/"];
+const publicPages = [
+	"/",
+	"/about/",
+	"/projects/",
+	"/journal/",
+	"/companies/",
+	"/ip/",
+];
+const contentPages = [
+	"/projects/test-project/",
+	"/journal/test-article/",
+	"/companies/test-company/",
+	"/ip/test-ip/",
+];
 
 for (const width of [375, 768, 1280, 1440]) {
 	test(`navigation, layout, images and accessibility at ${width}px`, async ({
@@ -20,6 +32,21 @@ for (const width of [375, 768, 1280, 1440]) {
 			expect(response.status()).toBe(200);
 			await expect(page.locator("h1")).toHaveCount(1);
 			await page.evaluate(() => document.fonts.ready);
+			if (path === "/" && testInfo.project.name === "production") {
+				const featured = page.locator(
+					'#projects a.ref-project[href="/projects/test-project/"]',
+				);
+				await expect(featured).toHaveCount(1);
+				await expect(featured.locator(".ref-project-frame")).toBeVisible();
+				await expect(featured.locator(".ref-project-inner")).toBeVisible();
+				await expect(featured.locator(".brand-art img")).toBeVisible();
+				await expect(featured.locator(".ref-project-copy")).toBeVisible();
+				await expect(featured.locator("h3")).toHaveCSS("white-space", "normal");
+				await expect(featured.locator(".ref-project-inner")).toHaveCSS(
+					"background-color",
+					"rgb(36, 35, 33)",
+				);
+			}
 			if (path === "/")
 				await page.screenshot({
 					path: testInfo.outputPath("home.png"),
