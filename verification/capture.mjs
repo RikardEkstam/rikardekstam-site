@@ -31,7 +31,8 @@ await mkdir(output, { recursive: true });
 const browser = await chromium.launch();
 try {
   for (const width of widths) {
-    const page = await browser.newPage({ viewport: { width, height: 1000 } });
+    const context = await browser.newContext({ viewport: { width, height: 1000 } });
+    const page = await context.newPage();
     const pageErrors = [];
     page.on("pageerror", (e) => pageErrors.push(e.message));
     for (const path of paths) {
@@ -68,7 +69,7 @@ try {
       report.pages.push(result);
     }
     if (pageErrors.length) report.errors.push({ width, pageErrors });
-    await page.close();
+    await context.close();
   }
   const page = await browser.newPage();
   for (const [path, selector, expected] of [
