@@ -68,6 +68,11 @@ test("all entry types and mixed draft relations render safely across hub views",
 		assert.equal((company.match(/id="update-test-video"/g) || []).length, 1);
 		assert.match(ip, /Test short video/);
 		assert.match(project, /Test long video/);
+		assert.match(project, /aria-label="Project navigation"/);
+		assert.match(project, /id="journal"/);
+		assert.match(project, /id="update-test-update"/);
+		assert.match(project, /https:\/\/www\.youtube\.com\/watch\?v=AAAAAAAAAAA/);
+		assert.doesNotMatch(project, /id="episodes"|id="progress"|id="resources"/);
 		assert.doesNotMatch(project, /Test short video/);
 		assert.doesNotMatch(
 			journal,

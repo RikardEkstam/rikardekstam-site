@@ -61,10 +61,11 @@ export async function addPublishedContent(put) {
 		"test-ip.md",
 		"---\ntitle: Published test IP\ndescription: A test IP\nstatus: development\nkind: brand\ndraft: false\n---\nIP fixture.",
 	);
+	const documentation = `https://example.com/${"unbrokendocumentation".repeat(8)}`;
 	await put(
 		"projects",
 		"test-project.md",
-		"---\ntitle: Published test project\ndescription: A test project\nstatus: building\ncompanyRelations: [{company: test-company, role: developed-by}]\nipRelations: [{ip: test-ip, role: develops}]\nfeatured: true\ndraft: false\nimage: /images/workspace.jpg\nimageAlt: Plants and a laptop in a bright workspace\n---\n## The idea\nA published project.",
+		`---\ntitle: Published test project\ndescription: A test project\nstatus: building\ncompanyRelations: [{company: test-company, role: developed-by}]\nipRelations: [{ip: test-ip, role: develops}]\nfeatured: true\ndraft: false\nimage: /images/workspace.jpg\nimageAlt: Plants and a laptop in a bright workspace\nlinks: [{label: "${documentation}", url: "${documentation}"}]\n---\n## The idea\nA published project.`,
 	);
 	await put(
 		"entries",
