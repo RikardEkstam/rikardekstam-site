@@ -25,10 +25,19 @@
 
 ### Verification
 
-Run the existing `npm run verify` command.
+Run `npm run verify` and `npm run test:browser` with the Node version
+in `.nvmrc`. Confirm that GitHub Actions `verify` passed for the current
+PR head before asking for review or merging. Merge requires explicit approval.
 
-For visual changes, inspect rendered desktop and
-mobile screenshots against the approved design.
+Playwright checks 320, 375, 768, 1280 and 1440 px. For hub changes, cover
+long headings and links, optional images, and populated and empty content.
+Use the overflow diagnostics to fix the responsible element.
 
-Update the relevant Notion specification and
-implementation status after verified completion.
+Inspect full-page mobile and desktop screenshots from the actual preview.
+Compare the homepage with the approved reference and verify both direct
+hub URLs and navigation from the homepage. Use `preview/hub-verification`
+for protected illustrative previews. Never merge that branch. Check the
+production PR diff for secrets, private data and preview-only content.
+
+Record approved decisions in the Notion specification before implementation.
+Update it with the verified commit, checks and preview evidence afterward.

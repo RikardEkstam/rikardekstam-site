@@ -13,7 +13,25 @@ export const test = base.extend({
 			if (process.env.PREVIEW_URL) return use(process.env.PREVIEW_URL);
 			await withSiteFixture(async ({ dist, put, build }) => {
 				const production = workerInfo.project.name === "production";
-				if (production) await addPublishedContent(put);
+				if (production) {
+					await addPublishedContent(put);
+					const longLabel = "UnbrokenResourceLabel".repeat(12);
+					await put(
+						"projects",
+						"stress-project.md",
+						`---\ntitle: ${"LongProjectHeading".repeat(12)}\ndescription: A project with no cover.\nstatus: building\ndraft: false\nresources: [{label: ${longLabel}, url: https://example.com/${longLabel}}]\n---\n`,
+					);
+					await put(
+						"projects",
+						"empty-project.md",
+						"---\ntitle: Empty test project\ndescription: A project without optional content.\nstatus: building\ndraft: false\n---\n",
+					);
+					await put(
+						"entries",
+						"stress-article.md",
+						`---\ntype: article\ntitle: Long code sample\ndescription: A wide code sample in a narrow article.\ndate: 2026-01-02\ndraft: false\n---\n\n## Example\n\n\`\`\`js\nconst value = "${"wide".repeat(60)}";\n\`\`\`\n`,
+					);
+				}
 				await build({ SITE_INDEXABLE: String(production) });
 				await serve(dist, use);
 			});
