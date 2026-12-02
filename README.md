@@ -68,6 +68,10 @@ Run `npx playwright install chromium` once, then `npm run test:browser`. The sui
 
 Use `npm run test:browser -- --project=preview` or `--project=production` to run one mode. Set `PREVIEW_URL` to a deployed design preview to test it instead of building locally. Set `PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH` to use an existing Chromium-based browser.
 
+## Design
+
+The [website colour system](docs/colours.md) records the palette, component roles, contrast and inventory of previous colours.
+
 ## Agent instructions
 
 See [AGENTS.md](AGENTS.md) for project constraints and verification instructions.

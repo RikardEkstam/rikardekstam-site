@@ -1,18 +1,15 @@
 /*
  * Reference-layout styles.
  * These classes implement the supplied 1280px composition and its responsive
- * fallback. Shared tokens, fonts and base elements come from global.css.
+ * fallback. Shared colours come from colours.css. Fonts and reset live in global.css.
  */
-:root {
-	--paper: #f7f0e8;
-	--orange: #ff790c;
-}
-body {
-	background: var(--paper);
-}
 .site-header {
-	background: linear-gradient(110deg, #191918, #22221f);
-	border-bottom: 2px solid #ed740f;
+	background: linear-gradient(
+		110deg,
+		var(--surface-dark),
+		var(--surface-dark-raised)
+	);
+	border-bottom: 2px solid var(--accent);
 }
 .header-inner {
 	max-width: 1280px;
@@ -42,12 +39,12 @@ body {
 	right: 0;
 	height: 54px;
 	width: 1px;
-	background: #e68c23;
+	background: var(--accent-light);
 	top: -22px;
 	transform: skew(-32deg);
 }
 .brand-status span {
-	color: #f2f1e8;
+	color: var(--text-inverse);
 }
 .header-inner nav {
 	gap: 24px;
@@ -80,12 +77,12 @@ body {
 .ref-hero-picture {
 	position: absolute;
 	inset: 0 0 0 34%;
-	filter: drop-shadow(0 2px 0 #e88823);
+	filter: drop-shadow(0 2px 0 var(--accent-light));
 }
 .brand-art {
 	background-image: var(--art);
 	background-repeat: no-repeat;
-	background-color: #29221b;
+	background-color: var(--surface-dark-raised);
 }
 .ref-hero-picture > .brand-art {
 	height: 100%;
@@ -132,13 +129,12 @@ body {
 	letter-spacing: -0.025em;
 	margin: 0 0 5px;
 	line-height: 1;
-	color: #080909;
+	color: var(--text);
 }
 .ref-tagline {
 	transform: skew(-28deg);
-	/* White display lettering needs a darker orange surface. */
-	background: #e36200;
-	color: #fff;
+	background: var(--accent);
+	color: var(--on-accent);
 	width: fit-content;
 	padding: 3px 21px 7px;
 	margin: 0 0 13px -1px;
@@ -152,7 +148,7 @@ body {
 .ref-intro {
 	margin: 0 0 18px;
 	padding-left: 14px;
-	border-left: 3px solid #fa7718;
+	border-left: 3px solid var(--accent-light);
 	font-family: Arial, sans-serif;
 	font-size: 18px;
 	line-height: 1.3;
@@ -175,10 +171,7 @@ body {
 	border: 1px solid transparent;
 	transform: skew(-22deg);
 	min-height: 36px;
-	transition: filter 0.16s;
-}
-.ref-button:hover {
-	filter: brightness(1.1);
+	transition: background-color 0.16s;
 }
 .ref-button span {
 	font-family: Arial, sans-serif;
@@ -186,15 +179,22 @@ body {
 	font-size: 26px;
 	line-height: 0.6;
 }
-.ref-button-orange {
-	background: linear-gradient(110deg, #dc6000, #cc5000);
-	color: #fff;
+.ref-button-primary {
+	background: var(--accent) var(--accent-button-gradient);
+	color: var(--on-accent);
+	border-color: var(--border-functional);
+}
+.ref-button-primary:hover {
+	background: var(--accent-hover);
 }
 .ref-button-outline {
-	border: 2px solid #32312e;
-	color: #191a18;
-	background: #fbf7ed;
+	border: 2px solid var(--border-functional);
+	color: var(--text);
+	background: var(--surface-raised);
 	padding: 6px 12px;
+}
+.ref-button-outline:hover {
+	background: var(--surface-recessed);
 }
 .ref-hero .stripes {
 	margin-left: 3px;
@@ -226,7 +226,11 @@ body {
 	font-size: 27px;
 	padding: 5px 23px 7px 17px;
 	transform: skew(-23deg);
-	background: linear-gradient(110deg, #151616, #2c2927);
+	background: linear-gradient(
+		110deg,
+		var(--surface-dark),
+		var(--surface-dark-raised)
+	);
 }
 .section-heading h2 span {
 	margin-right: 9px;
@@ -234,13 +238,12 @@ body {
 .section-rule {
 	position: relative;
 	margin-left: 0;
-	background: #d97a3c;
 }
 .section-rule:after {
 	content: "";
 	width: 1px;
 	height: 6px;
-	background: #d97a3c;
+	background: color-mix(in srgb, var(--accent) 35%, transparent);
 	position: absolute;
 	right: 0;
 	top: 0;
@@ -269,16 +272,16 @@ body {
 	left: 10px;
 	margin: 0;
 	padding: 3px 12px 5px 8px;
-	background: #d95b00;
+	background: var(--accent);
 	font-size: 24px;
 	font-weight: 800;
 	text-transform: uppercase;
 	transform: skew(-22deg);
-	color: #fff;
+	color: var(--on-accent);
 	white-space: nowrap;
 }
 .ref-project-frame {
-	background: #e29b51;
+	background: var(--accent-light);
 	padding: 2px;
 	clip-path: polygon(
 		8% 0,
@@ -292,7 +295,7 @@ body {
 	);
 }
 .ref-project-inner {
-	background: #242321;
+	background: var(--surface-dark-raised);
 	padding: 3px;
 	clip-path: polygon(
 		8% 0,
@@ -308,11 +311,11 @@ body {
 .ref-project .brand-art {
 	width: 100%;
 	height: 124px;
-	border-bottom: 1px solid #f7b56d;
+	border-bottom: 1px solid var(--accent-light);
 	clip-path: polygon(8% 0, 100% 0, 100% 81%, 89% 100%, 0 100%, 0 15%);
 }
 .ref-project-copy {
-	color: #f9f3e9;
+	color: var(--text-inverse);
 	min-height: 80px;
 	padding: 10px 10px 20px;
 	position: relative;
@@ -336,7 +339,7 @@ body {
 	position: absolute;
 	left: 10px;
 	bottom: 7px;
-	color: #d9bd98;
+	color: var(--text-muted-inverse);
 }
 .ref-card-arrow {
 	position: absolute;
@@ -345,9 +348,6 @@ body {
 	font:
 		26px / 1 Arial,
 		sans-serif;
-}
-.ref-project:hover .ref-project-frame {
-	background: #fa760b;
 }
 .ref-updates .section-heading {
 	margin-bottom: 23px;
@@ -360,7 +360,7 @@ body {
 	position: relative;
 	width: 100%;
 	border: none;
-	background: #d9b993;
+	background: var(--border);
 	padding: 1px;
 	display: grid;
 	grid-template-columns: 52px 138px minmax(0, 1fr) 25px;
@@ -379,14 +379,14 @@ body {
 	);
 	cursor: pointer;
 	text-align: left;
-	color: var(--ink);
+	color: var(--text);
 	font-family: Arial, sans-serif;
 }
 .ref-update:before {
 	content: "";
 	position: absolute;
 	inset: 1px;
-	background: #f8f3eb;
+	background: var(--surface-raised);
 	clip-path: polygon(
 		2% 0,
 		98% 0,
@@ -433,7 +433,7 @@ body {
 	position: absolute;
 	bottom: 1px;
 	right: 0;
-	color: #665442;
+	color: var(--text-muted);
 	font-size: 7px;
 }
 .ref-update-arrow {
@@ -444,7 +444,7 @@ body {
 	padding-bottom: 9px;
 }
 .ref-update:hover:before {
-	background: #fff9ee;
+	background: var(--surface-recessed);
 }
 .ref-bottom-row {
 	display: grid;
@@ -463,7 +463,7 @@ body {
 .ref-company {
 	border: 0;
 	padding: 1px;
-	background: #e1ae7b;
+	background: var(--border);
 	clip-path: polygon(
 		6% 0,
 		94% 0,
@@ -476,7 +476,7 @@ body {
 	);
 	cursor: pointer;
 	text-align: left;
-	color: #191916;
+	color: var(--text);
 	font-family: Arial, sans-serif;
 }
 .ref-company-inner {
@@ -490,7 +490,7 @@ body {
 		0 92%,
 		0 8%
 	);
-	background: #f9f3eb;
+	background: var(--surface-raised);
 	padding: 13px 15px 16px;
 	min-height: 144px;
 	height: 100%;
@@ -516,11 +516,11 @@ body {
 	position: absolute;
 	bottom: 5px;
 	right: 10px;
-	color: #725d46;
+	color: var(--text-muted);
 	font-size: 7px;
 }
 .ref-company:hover .ref-company-inner {
-	background: #fff8e9;
+	background: var(--surface-recessed);
 }
 .ref-about-body {
 	display: grid;
@@ -538,7 +538,7 @@ body {
 	background-position: 100% 100%;
 }
 .ref-about-copy h3 {
-	border-left: 3px solid #fa780c;
+	border-left: 3px solid var(--accent-light);
 	padding-left: 10px;
 	font:
 		700 italic 16px / 1.05 Arial,
@@ -572,7 +572,7 @@ body {
 	width: 7px;
 	height: 7px;
 	border-radius: 50%;
-	background: #ed7d13;
+	background: var(--accent);
 }
 .without-companies {
 	grid-template-columns: 1fr;
@@ -582,8 +582,12 @@ body {
 }
 .site-footer {
 	padding: 0;
-	border-top: 2px solid #dc6e1d;
-	background: linear-gradient(100deg, #20221f, #171817);
+	border-top: 2px solid var(--accent);
+	background: linear-gradient(
+		100deg,
+		var(--surface-dark-raised),
+		var(--surface-dark)
+	);
 }
 .footer-top {
 	max-width: 1280px;
@@ -624,39 +628,39 @@ body {
 	text-align: center;
 	font: 600 9px / 1.4 var(--body);
 	letter-spacing: 0.06em;
-	color: #e5b988;
-	border-top: 1px solid #3b3a35;
+	color: var(--text-muted-inverse);
+	border-top: 1px solid var(--border-inverse);
 }
 /* biome-ignore lint/style/noDescendingSpecificity: Disclosure text and section heading marks have separate containers. */
 .design-disclosure span {
 	font-weight: 400;
 	margin-left: 12px;
-	color: #d3d0c8;
+	color: var(--text-muted-inverse);
 	letter-spacing: 0;
 }
 /* Design-preview dialog and modal backdrop. */
 .demo-dialog {
 	width: min(560px, calc(100% - 40px));
-	border: 1px solid #da7a2b;
+	border: 1px solid var(--accent-light);
 	padding: 34px;
-	background: #f8f1e7;
-	color: #20211e;
-	box-shadow: 0 20px 80px #0006;
+	background: var(--surface-raised);
+	color: var(--text);
+	box-shadow: 0 20px 80px color-mix(in srgb, var(--black) 40%, transparent);
 }
 .demo-dialog::backdrop {
-	background: #161614b3;
+	background: color-mix(in srgb, var(--surface-dark) 70%, transparent);
 }
 .demo-dialog .eyebrow {
-	color: #944008;
+	color: var(--text-muted);
 }
 .demo-dialog h2 {
 	font-size: 36px;
 }
 .demo-explanation {
-	border-top: 1px solid #d6c9b7;
+	border-top: 1px solid var(--border);
 	padding-top: 18px;
 	font-size: 13px;
-	color: #605648;
+	color: var(--text-muted);
 }
 .dialog-close {
 	float: right;
@@ -667,19 +671,29 @@ body {
 		sans-serif;
 	border: 0;
 	background: transparent;
-	color: #20211e;
+	color: var(--text);
 	cursor: pointer;
 }
-.ref-project:focus-visible,
+/* An outside outline is clipped by the shaped update and company cards. */
 .ref-update:focus-visible,
 .ref-company:focus-visible {
-	outline: 3px solid #005db5;
-	outline-offset: -3px;
+	outline: none;
+}
+.ref-update:focus-visible:before,
+.ref-company:focus-visible .ref-company-inner {
+	box-shadow: inset 0 0 0 3px var(--focus-ring);
+}
+@media (forced-colors: active) {
+	.ref-update:focus-visible:before,
+	.ref-company:focus-visible .ref-company-inner {
+		outline: 3px solid Highlight;
+		outline-offset: -3px;
+	}
 }
 @media (min-width: 1280px) {
 	.reference-canvas {
-		border-left: 1px solid #e3d9cc;
-		border-right: 1px solid #e3d9cc;
+		border-left: 1px solid var(--border);
+		border-right: 1px solid var(--border);
 	}
 }
 @media (max-width: 1150px) and (min-width: 761px) {
@@ -1062,14 +1076,7 @@ body {
 	}
 }
 .ref-project:hover h3 {
-	background: #b84a00;
-}
-
-/* Smaller project labels need the normal-text contrast threshold. */
-@media (max-width: 1150px) {
-	.ref-project h3 {
-		background: #bf4d00;
-	}
+	background: var(--accent-hover);
 }
 
 /* Fill tall windows while keeping the footer in the normal document flow. */

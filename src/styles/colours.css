@@ -1,0 +1,66 @@
+:root {
+	/* Fixed palette. The signature stripes use the five brand bases directly. */
+	--paper: #fcf8f1;
+	--cream: #f7f0e8;
+	--sand: #eae4d9;
+	--graphite: #191918;
+	--graphite-surface: #242321;
+	--ink: #20211e;
+	--muted: #65655e;
+	--muted-inverse: #c9c7bd;
+	--line: #d9d2c5;
+	--line-inverse: #55554d;
+	--black: #000;
+	--white: #fff;
+	--brand-green: #67ac30;
+	--brand-blue: #148ad1;
+	--brand-purple: #9552b2;
+	--brand-red: #ed4e43;
+	--brand-orange: #ff951f;
+
+	/* Theme binding. Keep Base and its filled foreground paired. */
+	--on-brand-green: var(--black);
+	--on-brand-blue: var(--black);
+	--on-brand-purple: var(--white);
+	--on-brand-red: var(--black);
+	--on-brand-orange: var(--black);
+	--accent: var(--brand-orange);
+	--on-accent: var(--on-brand-orange);
+	--accent-light: color-mix(in srgb, var(--accent) 85%, var(--white));
+	--accent-hover: color-mix(in srgb, var(--accent) 90%, var(--black));
+	--accent-rule: linear-gradient(
+		90deg in srgb,
+		var(--accent-light),
+		transparent
+	);
+	--accent-button-gradient: linear-gradient(
+		110deg in srgb,
+		transparent 35%,
+		color-mix(in srgb, var(--black) 6%, transparent)
+	);
+
+	/* Roles shared across pages. Decorative dividers and functional borders are separate. */
+	--surface: var(--cream);
+	--surface-raised: var(--paper);
+	--surface-recessed: var(--sand);
+	--surface-dark: var(--graphite);
+	--surface-dark-raised: var(--graphite-surface);
+	--text: var(--ink);
+	--text-inverse: var(--cream);
+	--text-muted: var(--muted);
+	--text-muted-inverse: var(--muted-inverse);
+	--border: var(--line);
+	--border-inverse: var(--line-inverse);
+	--border-functional: var(--muted);
+	--border-functional-inverse: var(--muted-inverse);
+	--focus-on-light: var(--border-functional);
+	--focus-on-dark: var(--border-functional-inverse);
+	--focus-ring: var(--focus-on-light);
+	--selection-background: var(--accent-light);
+	--selection-text: var(--black);
+
+	/* State colours do not depend on the theme. */
+	--status-signal: #acd262;
+	--status-progress: var(--brand-orange);
+	--on-status-progress: var(--on-brand-orange);
+}
