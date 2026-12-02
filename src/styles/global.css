@@ -833,12 +833,14 @@ svg {
 }
 .project-grid {
 	display: grid;
-	grid-template-columns: repeat(3, 1fr);
+	grid-template-columns: repeat(3, minmax(0, 1fr));
 	gap: 24px;
 }
 .project-card {
 	border: 1px solid var(--line);
 	display: block;
+	min-width: 0;
+	overflow-wrap: anywhere;
 	transition:
 		transform 0.2s,
 		box-shadow 0.2s;
@@ -851,6 +853,7 @@ svg {
 	aspect-ratio: 1.6;
 	object-fit: cover;
 	width: 100%;
+	max-width: 100%;
 }
 .project-body {
 	padding: 25px;
@@ -917,6 +920,10 @@ svg {
 .project-log {
 	margin-top: 50px;
 	max-width: 760px;
+	overflow-wrap: anywhere;
+}
+.project-log .text-link {
+	display: inline;
 }
 .log-entry {
 	border-top: 1px solid var(--line);
@@ -1261,6 +1268,9 @@ svg {
 		grid-template-columns: 1fr;
 		gap: 32px;
 	}
+	.article-grid {
+		grid-template-columns: minmax(0, 1fr);
+	}
 	.prose {
 		font-size: 15px;
 	}
@@ -1285,7 +1295,7 @@ svg {
 		font-size: 9px;
 	}
 	.project-grid {
-		grid-template-columns: 1fr;
+		grid-template-columns: minmax(0, 1fr);
 	}
 	.empty-state {
 		padding: 25px;
