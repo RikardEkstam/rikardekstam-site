@@ -149,7 +149,29 @@ try {
 		],
 		["/projects/demo-personal-website/", "#update-demo-site-progress", 1],
 		["/companies/demo-technology/", "#update-demo-site-progress", 1],
+		[
+			"/companies/demo-technology/",
+			"#overview, #related, #featured-content, #journal, #milestones",
+			5,
+		],
+		[
+			"/companies/demo-supply/",
+			"#featured-content, #journal, #milestones, main img",
+			0,
+		],
+		["/", 'a.ref-company[href="/companies/demo-technology/"]', 1],
+		["/", 'a.ref-company[href="/ip/demo-space-universe/"]', 1],
 		["/ip/demo-space-universe/", "#update-demo-story-note", 1],
+		[
+			"/ip/demo-space-universe/",
+			"#works, #featured-content, #journal, #related, #official-links",
+			5,
+		],
+		[
+			"/ip/demo-game-world/",
+			"#works, #featured-content, #journal, #related, #official-links, main img",
+			0,
+		],
 		["/companies/demo-holding/", "#update-demo-site-progress", 0],
 		["/", 'a.ref-project[href="/projects/demo-homelab/"]', 1],
 		[

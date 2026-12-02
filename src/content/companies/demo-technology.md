@@ -5,6 +5,9 @@ draft: false
 kind: "legal-entity"
 status: "active"
 personalRole: "Example founder and frontend developer"
+officialUrl: "https://example.com/company"
+featuredEntries: [demo-site-article]
+milestones: [{title: "Illustrative design review", date: "2026-11-26"}]
 parentCompany: "demo-holding"
 order: 1
 image: "/images/workspace.jpg"

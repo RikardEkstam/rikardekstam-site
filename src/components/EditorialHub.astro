@@ -1,0 +1,160 @@
+---
+import { render, type CollectionEntry } from "astro:content";
+import Base from "../layouts/Base.astro";
+import { entryUrl, formatDate, type Entry, type Hub } from "../lib/content";
+import EditorialRelated from "./EditorialRelated.astro";
+import SectionTitle from "./SectionTitle.astro";
+import Stripes from "./Stripes.astro";
+
+interface Props {
+  hub: CollectionEntry<"companies"> | CollectionEntry<"ip">;
+  entries: Entry[];
+  related: Hub[];
+}
+const { hub, entries, related } = Astro.props;
+const { data } = hub;
+const company = hub.collection === "companies" ? hub.data : undefined;
+const ip = hub.collection === "ip" ? hub.data : undefined;
+const overviewTitle = company ? "The Company" : "The IP";
+const { Content } = await render(hub);
+const relatedTitle = related.some(item => item.collection !== "projects") ? "Related Work" : "Related Projects";
+const publishedEntries = new Map(entries.map(entry => [entry.id, entry]));
+const featured = [...new Set(data.featuredEntries.map(({ id }) => id))]
+  .flatMap(id => publishedEntries.get(id) ?? []);
+const journal = await Promise.all(entries.map(async entry => ({
+  entry,
+  Update: entry.data.type === "post" && entry.body?.trim() ? (await render(entry)).Content : undefined,
+})));
+const entryLink = (entry: Entry) => entry.data.type === "post" ? `#update-${entry.id}` : entryUrl(entry);
+const navigation = [
+  { id: "overview", label: overviewTitle, show: true },
+  { id: "related", label: relatedTitle, show: !!company && related.length > 0 },
+  { id: "works", label: "Works", show: !!ip?.works.length },
+  { id: "featured-content", label: "Featured content", show: featured.length > 0 },
+  { id: "journal", label: "From the Journal", show: journal.length > 0 },
+  { id: "related", label: relatedTitle, show: !!ip && related.length > 0 },
+  { id: "official-links", label: "Official links", show: !!ip && (!!ip.officialUrl || ip.links.length > 0) },
+  { id: "milestones", label: "Milestones", show: data.milestones.length > 0 },
+  { id: "resources", label: "Resources", show: data.resources.length > 0 },
+].filter(item => item.show);
+---
+<Base title={data.title} description={data.description}>
+  <div class="editorial-hub reference-canvas">
+    <a class="back-link" href={company ? "/companies/" : "/ip/"}>{company ? "← All companies" : "← All IP"}</a>
+    <header class:list={["hub-hero", { "with-media": data.image }]}>
+      <div>
+        <p class="hub-kicker">{company ? "Company" : "IP"}</p>
+        <h1>{data.title}</h1>
+        <p class="hub-lead">{data.description}</p>
+        {company && (company.officialUrl || company.links.length > 0) && <div class="hub-links">
+          {company.officialUrl && <a href={company.officialUrl}>Official website ↗</a>}
+          {company.links.map(link => <a href={link.url}>{link.label} ↗</a>)}
+        </div>}
+        <Stripes small />
+      </div>
+      {data.image && <img class="hub-cover" src={data.image} alt={data.imageAlt ?? ""} width="1200" height="750" />}
+    </header>
+    <nav class="hub-nav" aria-label={company ? "Company navigation" : "IP navigation"}>
+      {navigation.map(({ id, label }) => <a href={`#${id}`}>{label}</a>)}
+    </nav>
+
+    <section id="overview">
+      <SectionTitle title={overviewTitle} />
+      <div class="hub-overview">
+        <div class="prose">{hub.body?.trim() ? <Content /> : <p>{data.description}</p>}</div>
+        <aside class="hub-panel">
+          {company && <><h3>My Role &amp; Focus</h3><p>{company.personalRole}</p></>}
+          {ip?.concept && <><h3>The Concept</h3><p>{ip.concept}</p></>}
+          <dl class="hub-facts">
+            <dt>Status</dt><dd>{data.status}</dd>
+            {ip && <><dt>Type</dt><dd>{ip.kind.replaceAll("-", " ")}</dd></>}
+            {data.tags.length > 0 && <><dt>Topics</dt><dd>{data.tags.join(" · ")}</dd></>}
+          </dl>
+        </aside>
+      </div>
+    </section>
+    {company && <EditorialRelated {related} title={relatedTitle} />}
+    {ip && ip.works.length > 0 && <section id="works">
+      <SectionTitle title="Works" />
+      <div class="hub-cards hub-cards-pair">
+        {ip.works.map(work => <a class="hub-card" href={work.url}><h3>{work.label} ↗</h3></a>)}
+      </div>
+    </section>}
+    {featured.length > 0 && <section id="featured-content">
+      <SectionTitle title="Featured Content" />
+      <div class:list={["hub-cards", { "hub-cards-pair": featured.length > 1 }]}>
+        {featured.map(entry => <a class="hub-card" href={entryLink(entry)}>
+          {entry.data.image && <img src={entry.data.image} alt={entry.data.imageAlt ?? ""} width="640" height="400" loading="lazy" />}
+          <h3>{entry.data.title}</h3>
+          <p>{entry.data.description}</p>
+        </a>)}
+      </div>
+    </section>}
+    {journal.length > 0 && <section id="journal">
+      <SectionTitle title="From the Journal" />
+      {journal.map(({ entry, Update }) => <article id={`update-${entry.id}`} class="hub-panel hub-row">
+        <time datetime={entry.data.date.toISOString()}>{formatDate(entry.data.date)}</time>
+        <h3>{entry.data.type === "post" ? entry.data.title : <a href={entryUrl(entry)}>{entry.data.title} ↗</a>}</h3>
+        {Update ? <div class="prose"><Update /></div> : <p>{entry.data.description}</p>}
+        {entry.data.type === "post" && entry.data.externalUrl && <a href={entry.data.externalUrl}>Original post ↗</a>}
+      </article>)}
+    </section>}
+    {ip && <EditorialRelated {related} title={relatedTitle} />}
+    {ip && (ip.officialUrl || ip.links.length > 0) && <section id="official-links">
+      <SectionTitle title="Official Links" />
+      <div class="hub-links">
+        {ip.officialUrl && <a href={ip.officialUrl}>Official website ↗</a>}
+        {ip.links.map(link => <a href={link.url}>{link.label} ↗</a>)}
+      </div>
+    </section>}
+    {data.milestones.length > 0 && <section id="milestones">
+      <SectionTitle title="Milestones" />
+      {data.milestones.map(item => <p class="hub-panel hub-row"><time datetime={item.date.toISOString()}>{formatDate(item.date)}</time> · {item.title}</p>)}
+    </section>}
+    {data.resources.length > 0 && <section id="resources">
+      <SectionTitle title="Resources" />
+      {data.resources.map(link => <p><a href={link.url}>{link.label} ↗</a></p>)}
+    </section>}
+  </div>
+</Base>
+
+<style is:global>
+  .editorial-hub { padding: 24px clamp(16px, 2.5vw, 36px) 60px; overflow-wrap: anywhere; }
+  @scope (.editorial-hub) {
+  .hub-hero { display: grid; align-items: center; gap: 30px; margin: 20px 0 30px; }
+  .hub-hero.with-media { grid-template-columns: minmax(0, 43fr) minmax(0, 57fr); }
+  .hub-hero > *, .hub-overview > *, .hub-cards > * { min-width: 0; }
+  .hub-kicker { display: inline-block; padding: 4px 24px; background: var(--orange); color: var(--ink); transform: skew(-22deg); font: 800 italic 22px / 1.2 var(--display); text-transform: uppercase; }
+  .hub-hero h1 { font-size: clamp(44px, 7vw, 100px); line-height: .95; margin: 14px 0; }
+  .hub-lead { border-left: 3px solid var(--orange); padding-left: 14px; max-width: 48ch; font-size: 18px; }
+  .hub-links { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-bottom: 16px; }
+  .hub-links:empty { display: none; }
+  .hub-cover { display: block; width: 100%; max-width: 100%; height: auto; clip-path: polygon(12% 0, 100% 0, 100% 90%, 94% 100%, 0 100%); }
+  .hub-nav { display: flex; flex-wrap: wrap; gap: 4px 20px; border-bottom: 1px solid var(--orange); padding-block: 4px 12px; }
+  .hub-nav a, .hub-links a, section a:not(.hub-card) { text-decoration: underline; text-underline-offset: 4px; }
+  .hub-nav a { font-size: 14px; padding-block: 6px; }
+  section { min-width: 0; margin-top: 30px; scroll-margin-top: 20px; }
+  section .section-heading { min-width: 0; padding-inline: 8px; }
+  section .section-heading h2 { white-space: normal; min-width: 0; overflow-wrap: anywhere; }
+  section .section-rule { min-width: 8px; }
+  .hub-overview, .hub-cards { display: grid; gap: 16px; }
+  .hub-overview { grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr); align-items: start; }
+  .hub-cards-pair, #related .hub-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .hub-panel, .hub-card { border: 1px solid #c9ab8b; padding: 14px 16px; }
+  .hub-panel h3, .hub-card h3 { font-size: 25px; line-height: 1.15; margin: 0 0 4px; }
+  .hub-panel p, .hub-card p { margin: 0; }
+  .hub-facts { margin: 12px 0 0; font-size: 13px; }
+  .hub-facts dt { font-weight: 700; }
+  .hub-facts dd { margin: 0 0 4px; }
+  .hub-card { background: var(--ink); color: var(--paper); border-left: 3px solid var(--orange); }
+  .hub-card:hover h3 { text-decoration: underline; }
+  .hub-card img { width: 100%; height: auto; max-width: 100%; margin-bottom: 8px; }
+  .hub-row { margin: 0 0 8px; }
+  .hub-row time { font-size: 13px; }
+  @media (max-width: 760px) {
+    .hub-hero.with-media, .hub-overview, .hub-cards-pair, #related .hub-cards { grid-template-columns: minmax(0, 1fr); }
+    .hub-hero { gap: 16px; }
+    section .section-heading h2 { font-size: 24px; }
+  }
+  }
+</style>

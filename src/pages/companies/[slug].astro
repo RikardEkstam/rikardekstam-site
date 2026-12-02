@@ -1,5 +1,5 @@
 ---
-import HubDetail from "../../components/HubDetail.astro";
+import EditorialHub from "../../components/EditorialHub.astro";
 import { publishedContent, entriesFor, relatedHubs } from "../../lib/content";
 export async function getStaticPaths() {
   const content = await publishedContent();
@@ -7,4 +7,4 @@ export async function getStaticPaths() {
 }
 const { hub, entries, related } = Astro.props;
 ---
-<HubDetail {hub} {entries} {related} />
+<EditorialHub {hub} {entries} {related} />

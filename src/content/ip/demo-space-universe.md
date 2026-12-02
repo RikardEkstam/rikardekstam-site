@@ -4,6 +4,10 @@ description: "A fictional science-fiction universe spanning stories, prototypes 
 draft: false
 kind: "fictional-universe"
 status: "development"
+concept: "An illustrative expedition reaches an unfamiliar world."
+works: [{label: "Illustrative field archive", url: "https://example.com/work"}]
+officialUrl: "https://example.com/ip"
+featuredEntries: [demo-story-note]
 ownerCompany: "demo-holding"
 companyRelations: [{"company":"demo-technology","role":"developed-by"}]
 order: 1
