@@ -1,14 +1,9 @@
 /* Shared design tokens and reset styles. */
 :root {
-	--paper: #f5f0e7;
-	--ink: #20211e;
-	--muted: #65655e;
-	--orange: #fa741b;
-	--line: #d9d2c5;
 	--display: "Barlow Condensed", Impact, sans-serif;
 	--body: "DM Sans", sans-serif;
-	color: var(--ink);
-	background: var(--paper);
+	color: var(--text);
+	background: var(--surface);
 	font-family: var(--body);
 	font-synthesis: none;
 	font-size: 16px;
@@ -43,12 +38,12 @@ button {
 /* Shared skip link and header navigation. */
 a:focus-visible,
 button:focus-visible {
-	outline: 3px solid #005db5;
+	outline: 3px solid var(--focus-ring);
 	outline-offset: 5px;
 }
 ::selection {
-	background: #ffc38a;
-	color: var(--ink);
+	background: var(--selection-background);
+	color: var(--selection-text);
 }
 h1,
 h2,
@@ -90,7 +85,9 @@ svg {
 	position: absolute;
 	top: -70px;
 	left: 16px;
-	background: var(--orange);
+	background: var(--accent);
+	color: var(--on-accent);
+	--focus-ring: var(--focus-on-dark);
 	padding: 12px 20px;
 	z-index: 20;
 }
@@ -98,9 +95,10 @@ svg {
 	top: 12px;
 }
 .site-header {
-	background: #191a18;
-	color: var(--paper);
-	border-bottom: 2px solid var(--orange);
+	--focus-ring: var(--focus-on-dark);
+	background: var(--surface-dark);
+	color: var(--text-inverse);
+	border-bottom: 2px solid var(--accent);
 }
 .header-inner {
 	max-width: 1440px;
@@ -123,18 +121,18 @@ svg {
 	font-size: 43px;
 	letter-spacing: -0.15em;
 	margin-right: 6px;
-	color: var(--orange);
+	color: var(--accent);
 }
 .brand-status {
-	border-left: 1px solid #55554d;
+	border-left: 1px solid var(--border-inverse);
 	padding-left: 22px;
 	font: 600 12px / 1.5 var(--body);
 	letter-spacing: 0.23em;
 	white-space: nowrap;
-	color: #c9c7bd;
+	color: var(--text-muted-inverse);
 }
 .brand-status span {
-	color: var(--orange);
+	color: var(--accent);
 	margin-left: 10px;
 	letter-spacing: 0.2em;
 }
@@ -157,18 +155,18 @@ svg {
 	height: 3px;
 	left: 0;
 	right: 0;
-	background: var(--orange);
+	background: var(--accent);
 	transform: skew(-22deg);
 }
 .header-inner nav a:hover {
-	color: #ffa869;
+	color: var(--text-muted-inverse);
 }
 .header-inner nav .nav-contact {
-	border-left: 1px solid #55554d;
+	border-left: 1px solid var(--border-inverse);
 	padding-left: 26px;
 }
 .nav-contact span {
-	color: var(--orange);
+	color: var(--accent);
 	margin-left: 8px;
 }
 /* Homepage hero: copy and artwork occupy the two main columns. */
@@ -206,7 +204,7 @@ svg {
 	width: 7px;
 	height: 7px;
 	border-radius: 50%;
-	background: var(--orange);
+	background: var(--accent);
 	flex-shrink: 0;
 }
 .hero h1 {
@@ -216,7 +214,7 @@ svg {
 	letter-spacing: -0.025em;
 }
 .hero h1 span {
-	color: var(--orange);
+	color: var(--accent);
 }
 .hero-tagline {
 	font: 700 italic clamp(23px, 2.3vw, 33px) / 1.1 var(--display);
@@ -225,9 +223,9 @@ svg {
 .hero-description {
 	font-size: 14px;
 	max-width: 385px;
-	border-left: 2px solid var(--orange);
+	border-left: 2px solid var(--accent);
 	padding-left: 16px;
-	color: #575950;
+	color: var(--text-muted);
 	line-height: 1.65;
 	margin-bottom: 26px;
 }
@@ -249,7 +247,7 @@ svg {
 	transition:
 		background 0.2s,
 		transform 0.2s;
-	border: 1px solid var(--ink);
+	border: 1px solid var(--border-functional);
 	transform: skew(-9deg);
 }
 /* biome-ignore lint/style/noDescendingSpecificity: Button glyphs and hero heading spans use separate markup. */
@@ -260,19 +258,18 @@ svg {
 	line-height: 0.8;
 }
 .primary {
-	background: var(--orange);
-	border-color: var(--orange);
-	color: #191a18;
+	background: var(--accent);
+	color: var(--on-accent);
 }
 .primary:hover {
-	background: #ff964d;
+	background: var(--accent-hover);
 	transform: skew(-9deg) translateY(-2px);
 }
 .secondary {
 	background: transparent;
 }
 .secondary:hover {
-	background: #e9e0d2;
+	background: var(--surface-recessed);
 	transform: skew(-9deg) translateY(-2px);
 }
 .stripes {
@@ -284,19 +281,19 @@ svg {
 .stripes i {
 	width: 35px;
 	height: 18px;
-	background: #67ac30;
+	background: var(--brand-green);
 }
 .stripes i:nth-child(2) {
-	background: #148ad1;
+	background: var(--brand-blue);
 }
 .stripes i:nth-child(3) {
-	background: #9552b2;
+	background: var(--brand-purple);
 }
 .stripes i:nth-child(4) {
-	background: #ed4e43;
+	background: var(--brand-red);
 }
 .stripes i:nth-child(5) {
-	background: #ff951f;
+	background: var(--brand-orange);
 }
 .stripes.small {
 	gap: 6px;
@@ -309,7 +306,7 @@ svg {
 	position: relative;
 	min-height: 604px;
 	clip-path: polygon(17% 0, 100% 0, 100% 91%, 92% 100%, 0 100%, 0 30%);
-	background: #57422e;
+	background: var(--surface-dark-raised);
 	margin-left: -40px;
 	overflow: hidden;
 }
@@ -324,8 +321,16 @@ svg {
 	position: absolute;
 	inset: 0;
 	background:
-		linear-gradient(0deg, rgba(21, 20, 15, 0.85), transparent 70%),
-		linear-gradient(110deg, rgba(255, 129, 25, 0.15), transparent 70%);
+		linear-gradient(
+			0deg,
+			color-mix(in srgb, var(--surface-dark) 85%, transparent),
+			transparent 70%
+		),
+		linear-gradient(
+			110deg,
+			color-mix(in srgb, var(--accent) 15%, transparent),
+			transparent 70%
+		);
 }
 .image-coordinate {
 	position: absolute;
@@ -334,20 +339,20 @@ svg {
 	writing-mode: vertical-rl;
 	font-size: 9px;
 	letter-spacing: 0.19em;
-	color: #fff8e9;
+	color: var(--text-inverse);
 }
 .image-note {
 	position: absolute;
 	bottom: 40px;
 	left: 45px;
 	right: 45px;
-	color: var(--paper);
+	color: var(--text-inverse);
 	font-size: 9px;
 	letter-spacing: 0.16em;
 	display: flex;
 	align-items: center;
 	gap: 10px;
-	border-top: 1px solid #ffffff4d;
+	border-top: 1px solid color-mix(in srgb, var(--text-inverse) 30%, transparent);
 	padding-top: 20px;
 }
 .image-note > span:last-child {
@@ -358,20 +363,20 @@ svg {
 	position: absolute;
 	bottom: 100px;
 	left: 42px;
-	color: var(--paper);
+	color: var(--text-inverse);
 	font: 800 italic 57px / 1 var(--display);
 }
 /* biome-ignore lint/style/noDescendingSpecificity: The corner graphic is outside the hero heading. */
 .hero-corner span {
-	color: var(--orange);
+	color: var(--accent);
 	letter-spacing: -0.2em;
 	margin-left: 4px;
 }
 /* Homepage strip between the hero and content sections. */
 .manifesto-strip {
-	background: #eae4d9;
-	border-top: 1px solid var(--line);
-	border-bottom: 1px solid var(--line);
+	background: var(--surface-recessed);
+	border-top: 1px solid var(--border);
+	border-bottom: 1px solid var(--border);
 	padding: 18px max(4.3%, calc((100% - 1316px) / 2));
 	display: flex;
 	align-items: center;
@@ -383,13 +388,13 @@ svg {
 }
 /* biome-ignore lint/style/noDescendingSpecificity: The manifesto icon is separate from the brand stripes. */
 .manifesto-strip i {
-	color: #a5967f;
+	color: var(--text-muted);
 	font-size: 16px;
 	font-style: normal;
 }
 .strip-end {
 	margin-left: auto;
-	color: #6a6255;
+	color: var(--text-muted);
 	font-family: var(--display);
 	font-size: 14px;
 	font-style: italic;
@@ -415,8 +420,8 @@ svg {
 .section-heading h2 {
 	margin: 0;
 	white-space: nowrap;
-	color: var(--paper);
-	background: var(--ink);
+	color: var(--text-inverse);
+	background: var(--surface-dark);
 	font-size: 27px;
 	line-height: 1.15;
 	text-transform: uppercase;
@@ -424,13 +429,13 @@ svg {
 	transform: skew(-13deg);
 }
 .section-heading h2 span {
-	color: var(--orange);
+	color: var(--accent);
 	margin-right: 6px;
 	letter-spacing: -0.16em;
 }
 .section-rule {
 	height: 1px;
-	background: #d79967;
+	background: var(--accent-rule);
 	flex: 1;
 }
 .section-label {
@@ -438,7 +443,7 @@ svg {
 	font-weight: 600;
 	letter-spacing: 0.15em;
 	text-transform: uppercase;
-	color: var(--muted);
+	color: var(--text-muted);
 }
 .workbench-grid {
 	display: grid;
@@ -446,19 +451,20 @@ svg {
 	gap: 26px;
 }
 .workbench-card {
-	background: #22251f;
-	color: var(--paper);
+	--focus-ring: var(--focus-on-dark);
+	background: var(--surface-dark-raised);
+	color: var(--text-inverse);
 	padding: 29px 32px 23px;
 	position: relative;
 	overflow: hidden;
-	border: 1px solid #22251f;
+	border: 1px solid var(--surface-dark-raised);
 	transition: background 0.2s;
 }
 .workbench-card:after {
 	content: "//";
 	font: 800 italic 270px / 1 var(--display);
 	letter-spacing: -0.25em;
-	color: #3c4134;
+	color: var(--border-inverse);
 	position: absolute;
 	right: 35px;
 	bottom: 53px;
@@ -466,7 +472,7 @@ svg {
 	pointer-events: none;
 }
 .workbench-card:hover {
-	background: #2b3025;
+	background: var(--surface-dark);
 }
 .workbench-top,
 .workbench-bottom {
@@ -482,19 +488,19 @@ svg {
 	align-items: center;
 	font-size: 9px;
 	letter-spacing: 0.12em;
-	border: 1px solid #7c805f;
+	border: 1px solid var(--border-inverse);
 	padding: 7px 10px;
-	color: #e0e4ce;
+	color: var(--text-inverse);
 }
 .pill .status-dot {
-	background: #acd262;
+	background: var(--status-signal);
 	width: 5px;
 	height: 5px;
 }
 .workbench-number {
 	font: 600 15px var(--display);
 	letter-spacing: 0.13em;
-	color: #bbbfae;
+	color: var(--text-muted-inverse);
 }
 .workbench-copy {
 	position: relative;
@@ -504,7 +510,7 @@ svg {
 }
 .workbench-copy .eyebrow {
 	font-size: 9px;
-	color: #b9c1a7;
+	color: var(--text-muted-inverse);
 	margin-bottom: 11px;
 }
 .workbench-copy h3 {
@@ -515,30 +521,30 @@ svg {
 }
 .workbench-copy p:last-child {
 	font-size: 13px;
-	color: #c5c7bd;
+	color: var(--text-muted-inverse);
 	margin-bottom: 0;
 	line-height: 1.75;
 	max-width: 380px;
 }
 .workbench-bottom {
-	border-top: 1px solid #ffffff24;
+	border-top: 1px solid var(--border-inverse);
 	padding-top: 19px;
 	font-size: 10px;
-	color: #c5c7bd;
+	color: var(--text-muted-inverse);
 }
 .round-arrow {
 	width: 31px;
 	height: 31px;
-	border: 1px solid #8a8e7b;
+	border: 1px solid var(--border-functional-inverse);
 	border-radius: 50%;
 	display: grid;
 	place-content: center;
-	color: var(--paper);
+	color: var(--text-inverse);
 	font-size: 20px;
 }
 .notes-card {
-	border: 1px solid var(--line);
-	background: #f0eadf;
+	border: 1px solid var(--border);
+	background: var(--surface-raised);
 	padding: 32px;
 	position: relative;
 	overflow: hidden;
@@ -551,13 +557,13 @@ svg {
 }
 .sketch-icon {
 	font: 600 24px / 1 var(--display);
-	border: 1px solid #978c79;
+	border: 1px solid var(--border-functional);
 	padding: 8px 10px;
 	transform: rotate(-6deg);
-	color: #5e644f;
+	color: var(--text-muted);
 }
 .notes-top .eyebrow {
-	color: #706b5e;
+	color: var(--text-muted);
 	font-size: 9px;
 }
 .notes-card h3 {
@@ -566,7 +572,7 @@ svg {
 }
 .notes-card > p {
 	font-size: 13px;
-	color: var(--muted);
+	color: var(--text-muted);
 	max-width: 370px;
 	margin-bottom: 28px;
 }
@@ -576,11 +582,11 @@ svg {
 	display: inline-flex;
 	gap: 20px;
 	align-items: center;
-	border-bottom: 1px solid #aea28e;
+	border-bottom: 1px solid var(--border-functional);
 	padding-bottom: 6px;
 }
 .text-link:hover {
-	border-color: var(--orange);
+	border-color: var(--text);
 }
 /* biome-ignore lint/style/noDescendingSpecificity: Link glyphs are outside the hero heading. */
 .text-link span {
@@ -588,7 +594,10 @@ svg {
 	line-height: 1;
 }
 .dot-grid {
-	background-image: radial-gradient(#d8a67f 1.3px, transparent 1.3px);
+	background-image: radial-gradient(
+		var(--accent-light) 1.3px,
+		transparent 1.3px
+	);
 	background-size: 10px 10px;
 	width: 50px;
 	height: 40px;
@@ -597,7 +606,7 @@ svg {
 	top: 31px;
 }
 .about-banner {
-	border-top: 1px solid var(--line);
+	border-top: 1px solid var(--border);
 	padding: 42px 0 50px;
 	display: grid;
 	grid-template-columns: 1fr 1fr;
@@ -605,7 +614,7 @@ svg {
 }
 .about-banner .eyebrow {
 	font-size: 9px;
-	color: var(--muted);
+	color: var(--text-muted);
 	margin-bottom: 17px;
 }
 .about-banner h2 {
@@ -613,14 +622,14 @@ svg {
 	margin-bottom: 0;
 }
 .about-banner h2 span {
-	color: #797768;
+	color: var(--text-muted);
 }
 .about-banner > div:last-child {
 	padding-top: 8px;
 }
 .about-banner p:not(.eyebrow) {
 	font-size: 14px;
-	color: #626459;
+	color: var(--text-muted);
 	max-width: 440px;
 	margin-bottom: 24px;
 }
@@ -628,9 +637,10 @@ svg {
 	font-size: 16px;
 }
 .site-footer {
-	background: #191a18;
-	color: var(--paper);
-	border-top: 2px solid var(--orange);
+	--focus-ring: var(--focus-on-dark);
+	background: var(--surface-dark);
+	color: var(--text-inverse);
+	border-top: 2px solid var(--accent);
 	padding: 31px max(4.3%, calc((100% - 1264px) / 2)) 22px;
 }
 .footer-top {
@@ -638,12 +648,12 @@ svg {
 	gap: 34px;
 	align-items: center;
 	padding-bottom: 27px;
-	border-bottom: 1px solid #3d3f38;
+	border-bottom: 1px solid var(--border-inverse);
 }
 .footer-top p {
 	font: 700 italic 28px / 1.1 var(--display);
 	margin: 0;
-	border-left: 1px solid #5c5d55;
+	border-left: 1px solid var(--border-inverse);
 	padding-left: 34px;
 }
 /* biome-ignore lint/style/noDescendingSpecificity: Footer links sit outside the header navigation. */
@@ -652,7 +662,7 @@ svg {
 	font-size: 12px;
 }
 .footer-top > a span {
-	color: var(--orange);
+	color: var(--accent);
 	font-size: 20px;
 	margin-left: 16px;
 }
@@ -662,7 +672,7 @@ svg {
 	align-items: center;
 	justify-content: space-between;
 	font-size: 10px;
-	color: #b0b2a8;
+	color: var(--text-muted-inverse);
 	gap: 20px;
 }
 .footer-bottom > div {
@@ -671,7 +681,7 @@ svg {
 }
 /* biome-ignore lint/style/noDescendingSpecificity: Footer links sit outside the header navigation. */
 .footer-bottom a:hover {
-	color: var(--orange);
+	color: var(--accent);
 }
 .footer-status {
 	display: flex;
@@ -697,7 +707,7 @@ svg {
 	margin-bottom: 28px;
 }
 .page-intro h1 span {
-	color: #bc4b06;
+	color: var(--text-muted);
 }
 .page-intro > .eyebrow {
 	margin-bottom: 25px;
@@ -708,12 +718,12 @@ svg {
 .lead {
 	font-size: 19px;
 	max-width: 660px;
-	color: #56594f;
+	color: var(--text-muted);
 	line-height: 1.65;
 }
 .muted {
 	font-size: 12px;
-	color: var(--muted);
+	color: var(--text-muted);
 }
 .about-grid {
 	display: grid;
@@ -741,16 +751,16 @@ svg {
 	scroll-margin-top: 30px;
 }
 .prose p {
-	color: #4f534a;
+	color: var(--text-muted);
 }
 /* biome-ignore lint/style/noDescendingSpecificity: Article links sit outside the header navigation. */
 .prose a {
 	text-decoration: underline;
 	text-underline-offset: 4px;
-	color: #9b3c05;
+	color: var(--text);
 }
 .prose blockquote {
-	border-left: 3px solid var(--orange);
+	border-left: 3px solid var(--accent);
 	padding: 15px 0 15px 24px;
 	margin: 32px 0;
 	font: 700 italic 34px / 1.2 var(--display);
@@ -760,7 +770,7 @@ svg {
 }
 .prose img {
 	margin: 28px 0;
-	border: 1px solid var(--line);
+	border: 1px solid var(--border);
 }
 .prose table {
 	display: block;
@@ -771,10 +781,10 @@ svg {
 .prose th,
 .prose td {
 	padding: 12px;
-	border: 1px solid var(--line);
+	border: 1px solid var(--border);
 }
 .prose :not(pre) > code {
-	background: #e6dfd2;
+	background: var(--surface-recessed);
 	font-size: 0.88em;
 	padding: 0.12em 0.3em;
 	border-radius: 3px;
@@ -788,12 +798,13 @@ svg {
 	border-radius: 4px;
 }
 .copy-code {
+	--focus-ring: var(--focus-on-dark);
 	position: absolute;
 	right: 10px;
 	top: 8px;
-	background: #303844;
-	color: #fff;
-	border: 1px solid #697381;
+	background: var(--surface-dark-raised);
+	color: var(--text-inverse);
+	border: 1px solid var(--border-functional-inverse);
 	padding: 6px 10px;
 	cursor: pointer;
 	font-size: 11px;
@@ -815,13 +826,13 @@ svg {
 	letter-spacing: 0.15em;
 	text-align: right;
 	margin-top: 16px;
-	color: var(--muted);
+	color: var(--text-muted);
 }
 .contact-panel {
 	margin-top: 65px;
 	padding: 40px;
-	background: #eae3d5;
-	border: 1px solid #d2c6b2;
+	background: var(--surface-recessed);
+	border: 1px solid var(--border);
 	display: flex;
 	align-items: center;
 	justify-content: space-between;
@@ -833,7 +844,7 @@ svg {
 }
 .contact-panel p:last-child {
 	font-size: 14px;
-	color: #56594f;
+	color: var(--text-muted);
 	margin: 0;
 }
 .contact-panel .button {
@@ -845,7 +856,7 @@ svg {
 	gap: 24px;
 }
 .project-card {
-	border: 1px solid var(--line);
+	border: 1px solid var(--accent-light);
 	display: block;
 	min-width: 0;
 	overflow-wrap: anywhere;
@@ -855,7 +866,7 @@ svg {
 }
 .project-card:hover {
 	transform: translateY(-4px);
-	box-shadow: 0 8px 20px #3322110d;
+	box-shadow: 0 8px 20px color-mix(in srgb, var(--surface-dark) 5%, transparent);
 }
 .project-card > img {
 	aspect-ratio: 1.6;
@@ -872,20 +883,20 @@ svg {
 }
 .project-body > p {
 	font-size: 14px;
-	color: var(--muted);
+	color: var(--text-muted);
 }
 .section-more {
 	margin-top: 25px;
 }
 .empty-state {
 	padding: 40px;
-	border: 1px solid var(--line);
+	border: 1px solid var(--border);
 	max-width: 760px;
-	background: #eee8dc;
+	background: var(--surface-recessed);
 }
 .empty-state p {
 	max-width: 560px;
-	color: var(--muted);
+	color: var(--text-muted);
 }
 .empty-state h2 {
 	font-size: 34px;
@@ -900,7 +911,7 @@ svg {
 	font-size: 12px;
 	display: inline-block;
 	margin-bottom: 35px;
-	border-bottom: 1px solid var(--line);
+	border-bottom: 1px solid var(--border);
 	padding-bottom: 5px;
 }
 .tags {
@@ -911,7 +922,7 @@ svg {
 /* biome-ignore lint/style/noDescendingSpecificity: Tags are outside the hero heading. */
 .tags span {
 	font-size: 11px;
-	border: 1px solid var(--line);
+	border: 1px solid var(--border);
 	padding: 5px 10px;
 }
 .project-links {
@@ -935,13 +946,13 @@ svg {
 	display: inline;
 }
 .log-entry {
-	border-top: 1px solid var(--line);
+	border-top: 1px solid var(--border);
 	padding: 24px 0;
 	scroll-margin-top: 30px;
 }
 .log-entry time {
 	font-size: 11px;
-	color: var(--muted);
+	color: var(--text-muted);
 }
 .log-entry h3 {
 	margin: 14px 0;
@@ -955,7 +966,7 @@ svg {
 .toc {
 	position: sticky;
 	top: 30px;
-	border-left: 1px solid var(--line);
+	border-left: 1px solid var(--border);
 	padding-left: 25px;
 }
 .toc ol {
@@ -969,7 +980,7 @@ svg {
 }
 /* biome-ignore lint/style/noDescendingSpecificity: Table of contents links sit outside the header navigation. */
 .toc a:hover {
-	color: #a64006;
+	text-decoration: underline;
 }
 .toc .nested {
 	padding-left: 15px;
@@ -980,12 +991,12 @@ svg {
 	grid-template-columns: 135px 1fr 24px;
 	gap: 30px;
 	align-items: start;
-	border-top: 1px solid var(--line);
+	border-top: 1px solid var(--border);
 	padding: 28px 0;
 }
 .journal-list time {
 	font-size: 12px;
-	color: var(--muted);
+	color: var(--text-muted);
 	padding-top: 5px;
 }
 .journal-list h2 {
@@ -994,11 +1005,11 @@ svg {
 }
 .journal-list p {
 	font-size: 14px;
-	color: var(--muted);
+	color: var(--text-muted);
 	margin: 0;
 }
 .journal-list > a:hover h2 {
-	color: #a64006;
+	text-decoration: underline;
 }
 /* biome-ignore lint/style/noDescendingSpecificity: Update cards sit outside the header navigation. */
 .update-list > a {
@@ -1007,7 +1018,7 @@ svg {
 	align-items: center;
 	gap: 20px;
 	padding: 24px 0;
-	border-bottom: 1px solid var(--line);
+	border-bottom: 1px solid var(--border);
 }
 .update-list h3 {
 	margin: 0;
@@ -1015,12 +1026,12 @@ svg {
 }
 .update-list time {
 	font-size: 11px;
-	color: var(--muted);
+	color: var(--text-muted);
 }
 @media (min-width: 1440px) {
 	.hero {
-		border-left: 1px solid var(--line);
-		border-right: 1px solid var(--line);
+		border-left: 1px solid var(--border);
+		border-right: 1px solid var(--border);
 	}
 }
 @media (max-width: 1100px) {
@@ -1317,7 +1328,7 @@ svg {
 		position: static;
 		grid-row: 1;
 		padding: 18px 22px;
-		background: #ede7db;
+		background: var(--surface-recessed);
 	}
 	.toc ol {
 		columns: 2;
