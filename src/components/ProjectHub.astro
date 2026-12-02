@@ -125,7 +125,7 @@ const featuredUrl = (entry: Entry) => entry.data.type === "post" ? "#update-" + 
         </section>}
       </div>}
       {related.length > 0 && <section id="related">
-        <SectionTitle title="Related projects, companies & IP" />
+        <SectionTitle title="Related work" />
         <div class="hub-related">{related.map(item => <a class="hub-related-card" href={hubUrl(item)}>
           {item.data.image && <img src={item.data.image} alt={item.data.imageAlt ?? ""} width="320" height="200" loading="lazy" />}
           <div><p class="eyebrow">{item.collection === "projects" ? "Project" : item.collection === "companies" ? "Company" : "IP"}</p><h3>{item.data.title}</h3><p>{item.data.description}</p></div><span aria-hidden="true">→</span>
@@ -152,7 +152,14 @@ const featuredUrl = (entry: Entry) => entry.data.type === "post" ? "#update-" + 
   .hub-nav { display: flex; flex-wrap: wrap; gap: 4px 12px; border-bottom: 1px solid var(--orange); margin: 8px 0 36px; }
   .hub-nav a { font: 700 italic 20px / 1 var(--display); padding: 13px 22px; text-transform: uppercase; min-height: 44px; }
   .hub-nav a:first-child, .hub-nav a:hover { background: var(--ink); color: var(--paper); }
-  .hub-sections { display: grid; gap: 38px; }
+  .hub-sections { display: grid; grid-template-columns: minmax(0, 1fr); gap: 38px; }
+  .hub-sections :global(.section-heading) { min-width: 0; padding-inline: 8px; }
+  .hub-sections :global(.section-heading h2) { white-space: normal; min-width: 0; overflow-wrap: anywhere; }
+  .hub-sections :global(.section-rule) { min-width: 8px; }
+  .hub-overview > *, .hub-support > * { min-width: 0; }
+  .hub-facts, .hub-panel, .hub-journal-row, .hub-link-list { overflow-wrap: anywhere; }
+  .hub-hero-copy :global(.button) { max-width: 100%; }
+  .hub-nav a { overflow-wrap: anywhere; }
   .hub-sections section { min-width: 0; scroll-margin-top: 20px; }
   .hub-overview { display: grid; grid-template-columns: minmax(0, 1fr) minmax(180px, 260px); gap: 28px; align-items: start; }
   .hub-facts, .hub-panel, .hub-journal-row, .hub-link-list { border: 1px solid #c9ab8b; padding: 16px; margin: 0; }
@@ -196,6 +203,8 @@ const featuredUrl = (entry: Entry) => entry.data.type === "post" ? "#update-" + 
     .hub-hero.with-media, .hub-overview, .hub-featured-asymmetric, .hub-support-pair { grid-template-columns: 1fr; }
     .hub-featured-asymmetric { grid-template-rows: auto; }
     .hub-featured-asymmetric .hub-feature-card:first-child { grid-row: auto; }
+    .hub-featured-asymmetric .hub-feature-card:not(:first-child) { grid-template-columns: 1fr; }
+    .hub-sections :global(.section-heading h2) { font-size: 24px; }
     .hub-nav a { padding: 12px 8px; font-size: 17px; }
     .hub-journal-summary { flex-wrap: wrap; gap: 8px; }
     .hub-journal-summary time { width: 100%; }
