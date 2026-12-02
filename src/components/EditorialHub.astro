@@ -73,7 +73,7 @@ const navigation = [
         </aside>
       </div>
     </section>
-    {company && <EditorialRelated {related} title={relatedTitle} />}
+    {company && <EditorialRelated {hub} {related} title={relatedTitle} />}
     {ip && ip.works.length > 0 && <section id="works">
       <SectionTitle title="Works" />
       <div class="hub-cards hub-cards-pair">
@@ -99,7 +99,7 @@ const navigation = [
         {entry.data.type === "post" && entry.data.externalUrl && <a href={entry.data.externalUrl}>Original post ↗</a>}
       </article>)}
     </section>}
-    {ip && <EditorialRelated {related} title={relatedTitle} />}
+    {ip && <EditorialRelated {hub} {related} title={relatedTitle} />}
     {ip && (ip.officialUrl || ip.links.length > 0) && <section id="official-links">
       <SectionTitle title="Official Links" />
       <div class="hub-links">

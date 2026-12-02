@@ -4,7 +4,7 @@ import type { CollectionEntry } from "astro:content";
 import Base from "../layouts/Base.astro";
 import SectionTitle from "./SectionTitle.astro";
 import Stripes from "./Stripes.astro";
-import { entryUrl, formatDate, hubUrl, type Hub, type Entry } from "../lib/content";
+import { entryUrl, formatDate, hubUrl, relatedHubRoles, type Hub, type Entry } from "../lib/content";
 
 interface Props {
   hub: CollectionEntry<"projects">;
@@ -12,6 +12,7 @@ interface Props {
   related: Hub[];
 }
 const { hub, entries, related } = Astro.props;
+const relatedCards = related.map(item => ({ item, roles: relatedHubRoles(hub, item) }));
 const { data } = hub;
 const { Content } = await render(hub);
 const find = (id: string) => entries.find(entry => entry.id === id);
@@ -126,9 +127,14 @@ const featuredUrl = (entry: Entry) => entry.data.type === "post" ? "#update-" + 
       </div>}
       {related.length > 0 && <section id="related">
         <SectionTitle title="Related work" />
-        <div class="hub-related">{related.map(item => <a class="hub-related-card" href={hubUrl(item)}>
+        <div class="hub-related">{relatedCards.map(({ item, roles }) => <a class="hub-related-card" href={hubUrl(item)}>
           {item.data.image && <img src={item.data.image} alt={item.data.imageAlt ?? ""} width="320" height="200" loading="lazy" />}
-          <div><p class="eyebrow">{item.collection === "projects" ? "Project" : item.collection === "companies" ? "Company" : "IP"}</p><h3>{item.data.title}</h3><p>{item.data.description}</p></div><span aria-hidden="true">→</span>
+          <div>
+            <p class="eyebrow">{item.collection === "projects" ? "Project" : item.collection === "companies" ? "Company" : "IP"}</p>
+            <h3>{item.data.title}</h3>
+            {roles.length > 0 && <p class="eyebrow hub-relation-role">{roles.join(" · ")}</p>}
+            <p>{item.data.description}</p>
+          </div><span aria-hidden="true">→</span>
         </a>)}</div>
       </section>}
     </div>

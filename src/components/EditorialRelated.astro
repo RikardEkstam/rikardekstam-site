@@ -1,15 +1,17 @@
 ---
-import { hubUrl, type Hub } from "../lib/content";
+import { hubUrl, relatedHubRoles, type Hub } from "../lib/content";
 import SectionTitle from "./SectionTitle.astro";
 
-interface Props { related: Hub[]; title: string }
-const { related, title } = Astro.props;
+interface Props { hub: Hub; related: Hub[]; title: string }
+const { hub, related, title } = Astro.props;
+const cards = related.map(item => ({ item, roles: relatedHubRoles(hub, item) }));
 ---
 {related.length > 0 && <section id="related">
   <SectionTitle title={title} />
   <div class="hub-cards hub-cards-pair">
-    {related.map(item => <a class="hub-card" href={hubUrl(item)}>
+    {cards.map(({ item, roles }) => <a class="hub-card" href={hubUrl(item)}>
       <h3>{item.data.title}</h3>
+      {roles.length > 0 && <p class="eyebrow hub-relation-role">{roles.join(" · ")}</p>}
       <p>{item.data.description}</p>
     </a>)}
   </div>
