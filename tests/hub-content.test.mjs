@@ -10,8 +10,13 @@ test("all entry types and mixed draft relations render safely across hub views",
 		await addPublishedContent(put);
 		await put(
 			"companies",
+			"parent-company.md",
+			"---\ntitle: Parent fixture\ndescription: A relation with no role field\nstatus: active\nkind: legal-entity\npersonalRole: Developer\ndraft: false\n---\n",
+		);
+		await put(
+			"companies",
 			"test-company.md",
-			"---\ntitle: Published test company\ndescription: A test company\nstatus: active\nkind: legal-entity\npersonalRole: Developer\nofficialUrl: https://example.com/company\nfeaturedEntries: [test-video, draft-video, test-short]\nmilestones: [{title: First milestone, date: 2026-01-03}]\ndraft: false\n---\nCompany fixture.",
+			"---\ntitle: Published test company\ndescription: A test company\nstatus: active\nkind: legal-entity\npersonalRole: Developer\nparentCompany: parent-company\nofficialUrl: https://example.com/company\nfeaturedEntries: [test-video, draft-video, test-short]\nmilestones: [{title: First milestone, date: 2026-01-03}]\ndraft: false\n---\nCompany fixture.",
 		);
 		await put(
 			"companies",
@@ -21,7 +26,7 @@ test("all entry types and mixed draft relations render safely across hub views",
 		await put(
 			"ip",
 			"test-ip.md",
-			"---\ntitle: Published test IP\ndescription: A test IP\nstatus: development\nkind: brand\nconcept: Concept marker\nworks: [{label: First work, url: https://example.com/work}]\nfeaturedEntries: [test-short, test-video]\nofficialUrl: https://example.com/ip\ndraft: false\n---\nIP fixture.",
+			"---\ntitle: Published test IP\ndescription: A test IP\nstatus: development\nkind: brand\nconcept: Concept marker\ncompanyRelations: [{company: test-company, role: partner}, {company: test-company, role: published-by}]\nworks: [{label: First work, url: https://example.com/work}]\nfeaturedEntries: [test-short, test-video]\nofficialUrl: https://example.com/ip\ndraft: false\n---\nIP fixture.",
 		);
 		await put(
 			"ip",
@@ -92,6 +97,13 @@ test("all entry types and mixed draft relations render safely across hub views",
 		assert.match(company, /id="featured-content"/);
 		assert.match(company, /id="milestones"/);
 		assert.match(company, /href="https:\/\/example\.com\/company"/);
+		assert.match(company, /Developed by this company/);
+		assert.match(company, /Partner collaboration · Published by this company/);
+		const parentCard = company.match(
+			/href="\/companies\/parent-company\/"[^>]*>(.*?)<\/a>/s,
+		)?.[1];
+		assert.match(parentCard ?? "", /Parent fixture/);
+		assert.doesNotMatch(parentCard ?? "", /hub-relation-role/);
 		assert.doesNotMatch(company, /Test short video/);
 		assert.match(emptyCompany, /My Role &amp; Focus/);
 		assert.doesNotMatch(
@@ -105,11 +117,15 @@ test("all entry types and mixed draft relations render safely across hub views",
 		assert.match(ip, /id="featured-content"/);
 		assert.match(ip, /href="https:\/\/example\.com\/ip"/);
 		assert.match(ip, /id="update-test-video"/);
+		assert.match(ip, /Develops this IP/);
+		assert.match(ip, /Partner · Publisher/);
 		assert.doesNotMatch(
 			emptyIp,
 			/The Concept|id="(?:works|featured-content|journal|related|official-links)"/,
 		);
 		assert.match(project, /Test long video/);
+		assert.match(project, /class="eyebrow hub-relation-role"[^>]*>Developer</);
+		assert.match(project, /Developed by this project/);
 		assert.match(project, /aria-label="Project navigation"/);
 		assert.match(project, /id="journal"/);
 		assert.match(project, /id="update-test-update"/);

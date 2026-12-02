@@ -180,6 +180,45 @@ export function relatedHubs(hub: Hub, content: PublishedContent): Hub[] {
 		),
 	];
 }
+
+const companyRoleLabels = {
+	"operated-by": { company: "Operator", work: "Operated by this company" },
+	"developed-by": { company: "Developer", work: "Developed by this company" },
+	"published-by": { company: "Publisher", work: "Published by this company" },
+	partner: { company: "Partner", work: "Partner collaboration" },
+	licensee: { company: "Licensee", work: "Licensed to this company" },
+};
+
+const ipRoleLabels = {
+	develops: { ip: "Developed by this project", project: "Develops this IP" },
+	uses: { ip: "Used by this project", project: "Uses this IP" },
+	adapts: { ip: "Adapted by this project", project: "Adapts this IP" },
+};
+
+export function relatedHubRoles(hub: Hub, related: Hub): string[] {
+	if (related.collection === "companies" && hub.collection !== "companies") {
+		return hub.data.companyRelations
+			.filter(({ company }) => company.id === related.id)
+			.map(({ role }) => companyRoleLabels[role].company);
+	}
+	if (hub.collection === "companies" && related.collection !== "companies") {
+		return related.data.companyRelations
+			.filter(({ company }) => company.id === hub.id)
+			.map(({ role }) => companyRoleLabels[role].work);
+	}
+	if (hub.collection === "projects" && related.collection === "ip") {
+		return hub.data.ipRelations
+			.filter(({ ip }) => ip.id === related.id)
+			.map(({ role }) => ipRoleLabels[role].ip);
+	}
+	if (hub.collection === "ip" && related.collection === "projects") {
+		return related.data.ipRelations
+			.filter(({ ip }) => ip.id === hub.id)
+			.map(({ role }) => ipRoleLabels[role].project);
+	}
+	return [];
+}
+
 export const formatDate = (date: Date) =>
 	new Intl.DateTimeFormat("en-GB", {
 		day: "numeric",
