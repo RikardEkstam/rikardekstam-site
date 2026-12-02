@@ -12,7 +12,18 @@ jobs:
       ASTRO_TELEMETRY_DISABLED: '1'
       SITE_INDEXABLE: 'false'
     steps:
+      - name: Reject the illustrative preview branch
+        if: github.head_ref == 'preview/hub-verification'
+        run: |
+          echo 'The illustrative preview branch cannot be merged.'
+          exit 1
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Reject verification-only content
+        run: |
+          if [[ -e src/content/verification-only.marker ]]; then
+            echo 'Verification fixtures must never enter a production PR.'
+            exit 1
+          fi
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version-file: '.nvmrc'
