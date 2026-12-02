@@ -56,6 +56,7 @@ for (const width of [375, 768, 1280, 1440]) {
 				await page.evaluate(
 					() => document.documentElement.scrollWidth <= window.innerWidth,
 				),
+				`Horizontal overflow on ${path} at ${width}px`,
 			).toBe(true);
 			for (const image of await page.locator("img").all()) {
 				await image.scrollIntoViewIfNeeded();
