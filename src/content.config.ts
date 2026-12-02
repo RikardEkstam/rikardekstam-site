@@ -103,6 +103,8 @@ const ip = defineCollection({
 			ownerCompany: reference("companies").optional(),
 			companyRelations: z.array(companiesRelation).default([]),
 			works: z.array(link).default([]),
+			concept: z.string().trim().min(1).optional(),
+			featuredEntries: z.array(reference("entries")).max(3).default([]),
 			officialUrl: url.optional(),
 		})
 		.refine(imageAlt, { message: "IP images need imageAlt." }),
