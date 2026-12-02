@@ -150,6 +150,26 @@ try {
 		["/projects/demo-personal-website/", "#update-demo-site-progress", 1],
 		["/companies/demo-technology/", "#update-demo-site-progress", 1],
 		[
+			"/projects/demo-homelab/",
+			'#related a[href="/companies/demo-technology/"] .hub-relation-role',
+			1,
+		],
+		[
+			"/companies/demo-technology/",
+			'#related a[href="/projects/demo-homelab/"] .hub-relation-role',
+			1,
+		],
+		[
+			"/companies/demo-technology/",
+			'#related a[href="/companies/demo-holding/"] .hub-relation-role',
+			0,
+		],
+		[
+			"/ip/demo-space-universe/",
+			'#related a[href="/companies/demo-technology/"] .hub-relation-role',
+			1,
+		],
+		[
 			"/companies/demo-technology/",
 			"#overview, #related, #featured-content, #journal, #milestones",
 			5,
