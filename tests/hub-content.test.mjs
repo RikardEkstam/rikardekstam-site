@@ -19,6 +19,16 @@ test("all entry types and mixed draft relations render safely across hub views",
 			"---\ntitle: Empty company\ndescription: No optional content\nstatus: active\nkind: legal-entity\npersonalRole: Developer\ndraft: false\n---\n",
 		);
 		await put(
+			"ip",
+			"test-ip.md",
+			"---\ntitle: Published test IP\ndescription: A test IP\nstatus: development\nkind: brand\nconcept: Concept marker\nworks: [{label: First work, url: https://example.com/work}]\nfeaturedEntries: [test-short, test-video]\nofficialUrl: https://example.com/ip\ndraft: false\n---\nIP fixture.",
+		);
+		await put(
+			"ip",
+			"empty-ip.md",
+			"---\ntitle: Empty IP\ndescription: No optional content\nstatus: concept\nkind: brand\ndraft: false\n---\n",
+		);
+		await put(
 			"companies",
 			"secret-company.md",
 			"---\ntitle: Secret company marker\ndescription: Hidden\nstatus: active\nkind: legal-entity\npersonalRole: Developer\ndraft: true\n---\nPrivate fixture.",
@@ -54,6 +64,7 @@ test("all entry types and mixed draft relations render safely across hub views",
 		const company = await read("companies/test-company/index.html");
 		const emptyCompany = await read("companies/empty-company/index.html");
 		const ip = await read("ip/test-ip/index.html");
+		const emptyIp = await read("ip/empty-ip/index.html");
 		const project = await read("projects/test-project/index.html");
 		const post = await read("updates/standalone-post/index.html");
 		const feed = await read("rss.xml");
@@ -88,6 +99,16 @@ test("all entry types and mixed draft relations render safely across hub views",
 			/id="(?:featured-content|journal|related|milestones|resources)"/,
 		);
 		assert.match(ip, /Test short video/);
+		assert.match(ip, /The Concept/);
+		assert.match(ip, /Concept marker/);
+		assert.match(ip, /id="works"/);
+		assert.match(ip, /id="featured-content"/);
+		assert.match(ip, /href="https:\/\/example\.com\/ip"/);
+		assert.match(ip, /id="update-test-video"/);
+		assert.doesNotMatch(
+			emptyIp,
+			/The Concept|id="(?:works|featured-content|journal|related|official-links)"/,
+		);
 		assert.match(project, /Test long video/);
 		assert.match(project, /aria-label="Project navigation"/);
 		assert.match(project, /id="journal"/);
