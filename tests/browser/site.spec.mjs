@@ -32,6 +32,11 @@ for (const width of [375, 768, 1280, 1440]) {
 			expect(response.status()).toBe(200);
 			await expect(page.locator("h1")).toHaveCount(1);
 			await page.evaluate(() => document.fonts.ready);
+			if (path === "/projects/test-project/") {
+				await expect(
+					page.getByRole("link", { name: /unbrokendocumentation/ }),
+				).toBeVisible();
+			}
 			if (path === "/" && testInfo.project.name === "production") {
 				const featured = page.locator(
 					'#projects a.ref-project[href="/projects/test-project/"]',

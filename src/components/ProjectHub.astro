@@ -136,7 +136,7 @@ const featuredUrl = (entry: Entry) => entry.data.type === "post" ? "#update-" + 
 </Base>
 
 <style>
-  .project-hub { padding: 22px 28px 56px; }
+  .project-hub { padding: 22px 28px 56px; overflow-wrap: anywhere; }
   .hub-hero { display: grid; gap: 24px; align-items: center; padding: 24px 0; }
   .hub-hero.with-media { grid-template-columns: minmax(0, 43fr) minmax(0, 57fr); }
   .hub-hero-copy { min-width: 0; }
@@ -157,6 +157,7 @@ const featuredUrl = (entry: Entry) => entry.data.type === "post" ? "#update-" + 
   .hub-sections :global(.section-heading h2) { white-space: normal; min-width: 0; overflow-wrap: anywhere; }
   .hub-sections :global(.section-rule) { min-width: 8px; }
   .hub-overview > *, .hub-support > * { min-width: 0; }
+  .hub-overview .text-link, .hub-episodes .text-link { min-width: 0; max-width: 100%; }
   .hub-facts, .hub-panel, .hub-journal-row, .hub-link-list { overflow-wrap: anywhere; }
   .hub-hero-copy :global(.button) { max-width: 100%; }
   .hub-nav a { overflow-wrap: anywhere; }
