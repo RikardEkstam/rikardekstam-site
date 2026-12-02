@@ -14,8 +14,9 @@ const { hub, entries, related } = Astro.props;
 const { data } = hub;
 const { Content } = await render(hub);
 const relatedTitle = related.some(item => item.collection !== "projects") ? "Related Work" : "Related Projects";
-const featuredIds = new Set(data.featuredEntries.map(({ id }) => id));
-const featured = entries.filter(({ id }) => featuredIds.has(id));
+const publishedEntries = new Map(entries.map(entry => [entry.id, entry]));
+const featured = [...new Set(data.featuredEntries.map(({ id }) => id))]
+  .flatMap(id => publishedEntries.get(id) ?? []);
 const journal = await Promise.all(entries.map(async entry => ({
   entry,
   Update: entry.data.type === "post" && entry.body?.trim() ? (await render(entry)).Content : undefined,
@@ -32,6 +33,7 @@ const navigation = [
 ---
 <Base title={data.title} description={data.description}>
   <div class="editorial-hub reference-canvas">
+    <a class="back-link" href="/companies/">← All companies</a>
     <header class:list={["hub-hero", { "with-media": data.image }]}>
       <div>
         <p class="hub-kicker">Company</p>
@@ -56,6 +58,10 @@ const navigation = [
         <aside class="hub-panel">
           <h3>My Role &amp; Focus</h3>
           <p>{data.personalRole}</p>
+          <dl class="hub-facts">
+            <dt>Status</dt><dd>{data.status}</dd>
+            {data.tags.length > 0 && <><dt>Topics</dt><dd>{data.tags.join(" · ")}</dd></>}
+          </dl>
         </aside>
       </div>
     </section>
@@ -122,6 +128,9 @@ const navigation = [
   .hub-panel, .hub-card { border: 1px solid #c9ab8b; padding: 14px 16px; }
   .hub-panel h3, .hub-card h3 { font-size: 25px; line-height: 1.15; margin: 0 0 4px; }
   .hub-panel p, .hub-card p { margin: 0; }
+  .hub-facts { margin: 12px 0 0; font-size: 13px; }
+  .hub-facts dt { font-weight: 700; }
+  .hub-facts dd { margin: 0 0 4px; }
   .hub-card { background: var(--ink); color: var(--paper); border-left: 3px solid var(--orange); }
   .hub-card:hover h3 { text-decoration: underline; }
   .hub-card img { width: 100%; height: auto; max-width: 100%; margin-bottom: 8px; }
