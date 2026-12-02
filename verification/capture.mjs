@@ -6,6 +6,7 @@ const base = process.env.PREVIEW_URL || "http://127.0.0.1:4321";
 const output = process.env.PREVIEW_CAPTURE_DIR || "verification-output";
 const paths = [
 	"/",
+	"/about/",
 	"/projects/",
 	"/projects/demo-personal-website/",
 	"/projects/demo-homelab/",
@@ -26,15 +27,18 @@ const paths = [
 	"/journal/demo-network-article/",
 	"/updates/demo-studio-note/",
 	"/updates/demo-global-note/",
+	"/verification-missing-page/",
 ];
 const widths = [320, 375, 768, 1280, 1440];
 const report = { pages: [], links: [], errors: [] };
+const storageState = process.env.PREVIEW_STORAGE_STATE;
 await mkdir(output, { recursive: true });
 const browser = await chromium.launch();
 try {
 	for (const width of widths) {
 		const context = await browser.newContext({
 			viewport: { width, height: 1000 },
+			storageState,
 		});
 		const page = await context.newPage();
 		const pageErrors = [];
@@ -91,6 +95,9 @@ try {
 					}
 				}
 				if (width === 375 || width === 1440) {
+					await page.evaluate(() =>
+						window.scrollTo({ top: 0, behavior: "instant" }),
+					);
 					const slug =
 						path === "/"
 							? "home"
@@ -111,7 +118,8 @@ try {
 					}),
 				);
 				if (
-					result.status !== 200 ||
+					result.status !==
+						(path === "/verification-missing-page/" ? 404 : 200) ||
 					!result.noindex ||
 					result.headingCount !== 1 ||
 					result.overflow ||
@@ -130,16 +138,19 @@ try {
 		if (pageErrors.length) report.errors.push({ width, pageErrors });
 		await context.close();
 	}
-	const page = await browser.newPage();
-	await page.goto(base);
-	const homeProject = page.locator(
-		'a.ref-project[href="/projects/demo-homelab/"]',
-	);
-	await homeProject.click();
-	if (new URL(page.url()).pathname !== "/projects/demo-homelab/") {
-		report.errors.push({
-			reason: "Could not navigate to the populated hub from the homepage",
-		});
+	const page = await browser.newPage({ storageState });
+	for (const expected of [
+		"/projects/demo-homelab/",
+		"/companies/demo-technology/",
+		"/ip/demo-space-universe/",
+	]) {
+		await page.goto(base);
+		await page.locator(`main a[href="${expected}"]`).click();
+		const path = new URL(page.url()).pathname;
+		report.links.push({ from: "/", path, expected });
+		if (path !== expected) {
+			report.errors.push({ from: "/", path, expected });
+		}
 	}
 	for (const [path, selector, expected] of [
 		[
