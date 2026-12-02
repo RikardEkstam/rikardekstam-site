@@ -49,6 +49,18 @@ const projects = defineCollection({
 			companyRelations: z.array(companiesRelation).default([]),
 			ipRelations: z.array(ipRelation).default([]),
 			goal: z.string().optional(),
+			startedAt: z.coerce.date().optional(),
+			introVideo: reference("entries").optional(),
+			featuredEntries: z.array(reference("entries")).max(3).default([]),
+			episodes: z.array(reference("entries")).default([]),
+			progress: z
+				.array(
+					z.object({
+						title: z.string().min(1),
+						status: z.enum(["done", "current", "next"]),
+					}),
+				)
+				.default([]),
 			outcomes: z.array(z.string()).default([]),
 			lessons: z.array(z.string()).default([]),
 		})

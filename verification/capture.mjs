@@ -21,6 +21,7 @@ const paths = [
   "/ip/demo-game-world/",
   "/journal/",
   "/journal/demo-site-article/",
+  "/journal/demo-network-article/",
   "/updates/demo-studio-note/",
   "/updates/demo-global-note/",
 ];
@@ -76,7 +77,12 @@ try {
     ["/companies/demo-technology/", '#update-demo-site-progress', 1],
     ["/ip/demo-space-universe/", '#update-demo-story-note', 1],
     ["/companies/demo-holding/", '#update-demo-site-progress', 0],
-    ["/projects/demo-homelab/", 'a[href="https://www.youtube.com/watch?v=AAAAAAAAAAA"]', 1],
+    ["/", 'a.ref-project[href="/projects/demo-homelab/"]', 1],
+    ["/projects/demo-homelab/", '#journal a[href="https://www.youtube.com/watch?v=AAAAAAAAAAA"]', 1],
+    ["/projects/demo-homelab/", '#featured-content .hub-feature-card', 3],
+    ["/projects/demo-homelab/", '#episodes li', 2],
+    ["/projects/demo-homelab/", '#progress .hub-progress li', 4],
+    ["/projects/demo-homelab/", '#update-demo-network-update', 1],
     ["/projects/demo-content-creator/", 'a[href="https://www.youtube.com/shorts/BBBBBBBBBBB"]', 1],
   ]) {
     await page.goto(base + path);

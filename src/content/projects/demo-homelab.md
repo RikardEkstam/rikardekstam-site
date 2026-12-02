@@ -6,6 +6,13 @@ status: "building"
 featured: true
 order: 2
 tags: ["Networking","Self-hosting","Documentation"]
+startedAt: "2026-11-20"
+introVideo: demo-network-video
+featuredEntries: [demo-network-video, demo-network-article, demo-network-short]
+episodes: [demo-network-video, demo-network-followup]
+progress: [{title: "Planning", status: "done"}, {title: "Core setup", status: "done"}, {title: "Services", status: "current"}, {title: "Optimization", status: "next"}]
+outcomes: ["Illustrative: documented the service groups."]
+lessons: ["Illustrative: test recovery before adding more services."]
 goal: "Make the system understandable, repeatable and easy to maintain."
 image: "/images/verification-network.svg"
 imageAlt: "Illustrative network diagram with a gateway and three service groups"
