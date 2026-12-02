@@ -10,6 +10,16 @@ test("all entry types and mixed draft relations render safely across hub views",
 		await addPublishedContent(put);
 		await put(
 			"companies",
+			"test-company.md",
+			"---\ntitle: Published test company\ndescription: A test company\nstatus: active\nkind: legal-entity\npersonalRole: Developer\nofficialUrl: https://example.com/company\nfeaturedEntries: [test-video, draft-video, test-short]\nmilestones: [{title: First milestone, date: 2026-01-03}]\ndraft: false\n---\nCompany fixture.",
+		);
+		await put(
+			"companies",
+			"empty-company.md",
+			"---\ntitle: Empty company\ndescription: No optional content\nstatus: active\nkind: legal-entity\npersonalRole: Developer\ndraft: false\n---\n",
+		);
+		await put(
+			"companies",
 			"secret-company.md",
 			"---\ntitle: Secret company marker\ndescription: Hidden\nstatus: active\nkind: legal-entity\npersonalRole: Developer\ndraft: true\n---\nPrivate fixture.",
 		);
@@ -42,6 +52,7 @@ test("all entry types and mixed draft relations render safely across hub views",
 		const read = (path) => readFile(join(dist, path), "utf8");
 		const home = await read("index.html");
 		const company = await read("companies/test-company/index.html");
+		const emptyCompany = await read("companies/empty-company/index.html");
 		const ip = await read("ip/test-ip/index.html");
 		const project = await read("projects/test-project/index.html");
 		const post = await read("updates/standalone-post/index.html");
@@ -66,6 +77,16 @@ test("all entry types and mixed draft relations render safely across hub views",
 		);
 		assert.equal((feed.match(/<item>/g) || []).length, 5);
 		assert.equal((company.match(/id="update-test-video"/g) || []).length, 1);
+		assert.match(company, /My Role &amp; Focus/);
+		assert.match(company, /id="featured-content"/);
+		assert.match(company, /id="milestones"/);
+		assert.match(company, /href="https:\/\/example\.com\/company"/);
+		assert.doesNotMatch(company, /Test short video/);
+		assert.match(emptyCompany, /My Role &amp; Focus/);
+		assert.doesNotMatch(
+			emptyCompany,
+			/id="(?:featured-content|journal|related|milestones|resources)"/,
+		);
 		assert.match(ip, /Test short video/);
 		assert.match(project, /Test long video/);
 		assert.match(project, /aria-label="Project navigation"/);

@@ -74,6 +74,7 @@ const companies = defineCollection({
 			status: z.enum(["planned", "active", "paused", "closed", "archived"]),
 			kind: z.enum(["legal-entity", "studio", "imprint", "business-unit"]),
 			personalRole: z.string().min(1),
+			featuredEntries: z.array(reference("entries")).max(3).default([]),
 			legalName: z.string().optional(),
 			officialUrl: url.optional(),
 			parentCompany: reference("companies").optional(),
