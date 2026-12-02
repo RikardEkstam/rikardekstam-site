@@ -50,6 +50,8 @@ The Actions workflow runs type checks, a static build, isolated content integrat
 
 Default build settings: `SITE_URL=https://rikardekstam-site.vercel.app`, `SITE_INDEXABLE=false`. Set `SITE_URL` to the actual assigned project alias if it differs. Leave previews unindexed. Noindex controls search indexing, not access; do not put private content in a public build.
 
+The static sitemap includes `/projects/`, `/companies/`, `/ip/`, and `/journal/` even when their collections have no published entries. Each URL serves a real empty-state page. Only generated detail pages appear alongside those indexes, so drafts and missing detail routes stay out of the sitemap. Builds with `SITE_INDEXABLE=false` still generate the sitemap files, but `robots.txt` only advertises them when indexing is enabled.
+
 ## Launch on rikardekstam.com
 
 1. Review actual projects, biography, images and contact information.
