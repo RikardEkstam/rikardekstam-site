@@ -82,14 +82,14 @@ body {
 	inset: 0 0 0 34%;
 	filter: drop-shadow(0 2px 0 #e88823);
 }
-.ref-hero-picture > .brand-art {
-	height: 100%;
-	clip-path: polygon(24% 0, 100% 0, 100% 85%, 94% 100%, 0 100%);
-}
 .brand-art {
 	background-image: var(--art);
 	background-repeat: no-repeat;
 	background-color: #29221b;
+}
+.ref-hero-picture > .brand-art {
+	height: 100%;
+	clip-path: polygon(24% 0, 100% 0, 100% 85%, 94% 100%, 0 100%);
 }
 .art-desk {
 	background-size: auto 229%;
@@ -136,8 +136,9 @@ body {
 }
 .ref-tagline {
 	transform: skew(-28deg);
-	background: #f9730a;
-	color: #14120f;
+	/* White display lettering needs a darker orange surface. */
+	background: #e36200;
+	color: #fff;
 	width: fit-content;
 	padding: 3px 21px 7px;
 	margin: 0 0 13px -1px;
@@ -186,8 +187,8 @@ body {
 	line-height: 0.6;
 }
 .ref-button-orange {
-	background: linear-gradient(110deg, #f98410, #ff7614);
-	color: #111;
+	background: linear-gradient(110deg, #dc6000, #cc5000);
+	color: #fff;
 }
 .ref-button-outline {
 	border: 2px solid #32312e;
@@ -268,12 +269,12 @@ body {
 	left: 10px;
 	margin: 0;
 	padding: 3px 12px 5px 8px;
-	background: #ff7c0b;
+	background: #d95b00;
 	font-size: 24px;
 	font-weight: 800;
 	text-transform: uppercase;
 	transform: skew(-22deg);
-	color: #161513;
+	color: #fff;
 	white-space: nowrap;
 }
 .ref-project-frame {
@@ -347,9 +348,6 @@ body {
 }
 .ref-project:hover .ref-project-frame {
 	background: #fa760b;
-}
-.ref-project:hover h3 {
-	background: #ffa127;
 }
 .ref-updates .section-heading {
 	margin-bottom: 23px;
@@ -598,6 +596,7 @@ body {
 .footer-top .stripes {
 	gap: 5px;
 }
+/* biome-ignore lint/style/noDescendingSpecificity: Footer and hero stripes are separate instances. */
 .footer-top .stripes i {
 	height: 22px;
 	width: 27px;
@@ -615,6 +614,7 @@ body {
 	margin-left: auto;
 	white-space: nowrap;
 }
+/* biome-ignore lint/style/noDescendingSpecificity: This link sits outside the header navigation. */
 .footer-top > a {
 	margin-left: 2px;
 }
@@ -627,6 +627,7 @@ body {
 	color: #e5b988;
 	border-top: 1px solid #3b3a35;
 }
+/* biome-ignore lint/style/noDescendingSpecificity: Disclosure text and section heading marks have separate containers. */
 .design-disclosure span {
 	font-weight: 400;
 	margin-left: 12px;
@@ -1026,6 +1027,7 @@ body {
 		gap: 18px;
 		flex-wrap: wrap;
 	}
+	/* biome-ignore lint/style/noDescendingSpecificity: Footer and hero stripes are separate instances. */
 	.footer-top .stripes i {
 		height: 18px;
 		width: 20px;
@@ -1058,19 +1060,6 @@ body {
 	.demo-dialog {
 		padding: 25px;
 	}
-}
-/* White lettering on orange ribbons, with sufficient contrast for bold display type. */
-.ref-tagline {
-	background: #e36200;
-	color: #fff;
-}
-.ref-project h3 {
-	background: #d95b00;
-	color: #fff;
-}
-.ref-button-orange {
-	background: linear-gradient(110deg, #dc6000, #cc5000);
-	color: #fff;
 }
 .ref-project:hover h3 {
 	background: #b84a00;
