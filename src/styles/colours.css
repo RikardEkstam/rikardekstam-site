@@ -64,3 +64,23 @@
 	--status-progress: var(--brand-orange);
 	--on-status-progress: var(--on-brand-orange);
 }
+
+:root[data-accent="green"] {
+	--accent: var(--brand-green);
+	--on-accent: var(--on-brand-green);
+}
+
+:root[data-accent="blue"] {
+	--accent: var(--brand-blue);
+	--on-accent: var(--on-brand-blue);
+}
+
+:root[data-accent="purple"] {
+	--accent: var(--brand-purple);
+	--on-accent: var(--on-brand-purple);
+}
+
+:root[data-accent="red"] {
+	--accent: var(--brand-red);
+	--on-accent: var(--on-brand-red);
+}

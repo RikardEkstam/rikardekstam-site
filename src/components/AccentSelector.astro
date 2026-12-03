@@ -1,0 +1,59 @@
+---
+const accents = ["green", "blue", "purple", "red", "orange"] as const;
+---
+
+<div class="stripes accent-selector" role="group" aria-label="Site accent colour">
+  {accents.map((accent) => (
+    <button
+      type="button"
+      data-accent-option={accent}
+      aria-label={accent === "orange" ? "Orange (default)" : accent[0].toUpperCase() + accent.slice(1)}
+      aria-pressed={accent === "orange" ? "true" : "false"}
+      disabled
+    ><i aria-hidden="true"></i></button>
+  ))}
+</div>
+
+<script>
+  const root = document.documentElement;
+  const buttons = document.querySelectorAll<HTMLButtonElement>("[data-accent-option]");
+
+  function reflectAccent() {
+    const current = root.dataset.accent ?? "orange";
+    for (const button of buttons) {
+      button.setAttribute("aria-pressed", String(button.dataset.accentOption === current));
+    }
+  }
+
+  reflectAccent();
+  window.addEventListener("pageshow", () => {
+    try {
+      const accent = sessionStorage.getItem("in-progress-accent");
+      if (accent && /^(green|blue|purple|red)$/.test(accent)) {
+        root.dataset.accent = accent;
+      } else {
+        delete root.dataset.accent;
+      }
+    } catch {
+      // The current page still supports temporary changes.
+    }
+    reflectAccent();
+  });
+
+  for (const button of buttons) {
+    button.disabled = false;
+    button.addEventListener("click", () => {
+      const accent = button.dataset.accentOption;
+      if (!accent) return;
+      if (accent === "orange") delete root.dataset.accent;
+      else root.dataset.accent = accent;
+      try {
+        if (accent === "orange") sessionStorage.removeItem("in-progress-accent");
+        else sessionStorage.setItem("in-progress-accent", accent);
+      } catch {
+        // The current page still supports temporary changes.
+      }
+      reflectAccent();
+    });
+  }
+</script>
