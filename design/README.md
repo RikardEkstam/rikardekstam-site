@@ -65,7 +65,7 @@ The tree also contains [HubDetail.astro](../src/components/HubDetail.astro). Che
 
 ## Global constraints
 
-- DS-007 — Use semantic tokens and approved exceptions for accent and neutral colours. The official palette and the migration inventory belong to #19. Do not add a competing palette or duplicate token definitions. Decorative artwork, third-party logos, status colours and accessible functional exceptions require appropriate handling. No production token enforcement is claimed until the mapping is complete.
+- DS-007 — Use semantic tokens and approved exceptions for accent and neutral colours. The official palette and the migration inventory belong to #19. Do not add a competing palette or duplicate token definitions. Decorative artwork, third-party logos, status colours and accessible functional exceptions require appropriate handling. The plain-stylesheet token check below applies to DS-007; computed styling and other file formats still require review.
 - DS-008 — Preserve approved visual references. Changes to shared geometry, tokens, component variants or page contracts require impact analysis, linked approval and relevant regression checks. Update screenshot baselines only for explicitly approved visual changes; never to hide a failure.
 - DS-009 — Preserve production/preview isolation. No draft/private content, credentials, or verification-only fixtures may enter production changes or public artifacts. Keep the existing verification and merge requirements in AGENTS.md.
 
@@ -79,11 +79,17 @@ The tree also contains [HubDetail.astro](../src/components/HubDetail.astro). Che
 | DS-004 | Browser test checks card link, frame, inner surface, image, copy, title wrapping and background colour | Missing-image and long-title fixtures, approved geometry baseline; update obsolete colour assertions in coordination with #19 |
 | DS-005 | Browser checks for full, empty and stress project pages, long links, missing image, navigation and overflow; full-page screenshots | Explicit ordered sections, feature variants and automated comparison to approved baseline |
 | DS-006 | Browser checks for company/IP pages, headings, accessibility and overflow | Full/sparse variants, section order, anchor checks and baseline coverage |
-| DS-007 | Shared CSS custom properties | Actual token mapping, parser-based validation and documented exceptions after #19 |
+| DS-007 | [Token mapping](../docs/colours.md), parser-based check for plain stylesheets, and policy regression tests | Inline styles and assets, token role correctness, contrast and visual review |
 | DS-008 | Full-page screenshots in browser tests; separate review evidence required by AGENTS.md | Screenshot comparison against an approved, reproducible baseline; prove detection with a safe intentional regression |
 | DS-009 | Verify workflow rejects illustrative preview branch and verification-only marker; existing agent instructions | Preserve those checks and record exact-head review; do not treat marker detection as comprehensive secret scanning |
 
 Sources: [browser checks](../tests/browser/site.spec.mjs), [fixture setup](../tests/browser/fixtures.mjs), [global styles](../src/styles/global.css), [reference styles](../src/styles/reference.css), [Verify workflow](../.github/workflows/verify.yml). This is an inspection of source, not a successful execution report or proof that every listed invariant is enforced.
+
+## DS-007 — Colour token check
+
+Run `npm run check:colours` for a standalone check, or `npm run verify` for the same check in the existing CI workflow. The check parses all plain `src/**/*.css` files and reports file, line and column. It rejects literal hex paint, direct colour constructors and static named colours in common paint declarations, including inside gradients and token fallbacks. Use a semantic token, or mix tokens with `color-mix()`. Inherited, absent, transparent and system paint values are not palette overrides.
+
+Literal hex is allowed only for the existing named palette definitions at the top-level `:root` in `src/styles/colours.css`, including the existing status signal and black/white foreground tokens. An additional override of one of those definitions is not exempt. See the [approved mapping and existing exceptions](../docs/colours.md) rather than introducing another palette. The checker does not inspect Astro style blocks or attributes, metadata, SVG, images, syntax themes, computed colour/contrast, or approved visual baselines. Review those separately when affected; this check is not a publication or secret scan.
 
 ## Working order
 
@@ -94,4 +100,4 @@ Sources: [browser checks](../tests/browser/site.spec.mjs), [fixture setup](../te
 5. For visual changes, compare actual full-page preview captures with approved references and applicable baselines. Do not publish illustrative fixtures or private screenshots.
 6. Review the exact diff and obtain explicit merge approval in accordance with AGENTS.md.
 
-The pilot deliberately adds no runtime dependencies, theme code, CSS or layout changes. New enforcement and baseline tests will be added only after the relevant contracts, fixtures and approved references are aligned.
+The pilot adds no runtime dependencies, theme code, CSS or layout changes. Approved visual baselines and broader regression coverage remain separate follow-up work under #23.
