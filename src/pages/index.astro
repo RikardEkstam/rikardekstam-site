@@ -63,7 +63,7 @@ const showUpdates = latest.length > 0 || site.designPreview;
           {showFeatured && (
             <section id="projects" class="ref-projects">
               <SectionTitle title="Featured projects" />
-              <div class="ref-project-grid">
+              <div class:list={["ref-project-grid", { "single-featured": featured.length === 1 }]}>
                 {featured.length
                   ? featured.map((project) => <FeaturedProjectCard project={project} />)
                   : demoProjects.map((project) => (

@@ -1131,3 +1131,33 @@ body > main {
 		padding-top: calc(22px + var(--hero-extra) / 2);
 	}
 }
+
+/* A lone real case gets the project column instead of reserving two empty slots. */
+.ref-project-grid.single-featured {
+	grid-template-columns: minmax(0, 1fr);
+}
+
+@media (min-width: 761px) {
+	.ref-project-grid.single-featured
+		.ref-project.ref-project-published
+		.ref-project-inner {
+		display: grid;
+		grid-template-columns: minmax(0, 42fr) minmax(0, 58fr);
+	}
+
+	.ref-project-grid.single-featured .brand-art {
+		height: 132px;
+		border-bottom: 0;
+		border-right: 1px solid var(--accent-light);
+	}
+
+	.ref-project-grid.single-featured .ref-project-copy {
+		align-content: center;
+		padding-inline: 16px;
+	}
+}
+
+.ref-project-grid.single-featured .ref-project-copy p {
+	font-size: 15px;
+	line-height: 1.4;
+}

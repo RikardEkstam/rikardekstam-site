@@ -103,7 +103,7 @@ const featuredUrl = (entry: Entry) => entry.data.type === "post" ? "#update-" + 
             <div class="hub-journal-summary">
               {entry.data.image && <img src={entry.data.image} alt={entry.data.imageAlt ?? ""} width="320" height="180" loading="lazy" />}
               <div><p class="eyebrow">{labels[entry.data.type]}</p>
-                <h3>{entry.data.type === "post" ? <a href={entry.data.externalUrl || "#" + "update-" + entry.id}>{entry.data.title}</a> : <a href={entryUrl(entry)}>{entry.data.title} ↗</a>}</h3>
+                <h3>{entry.data.type === "post" ? <a href={entry.data.externalUrl || "#" + "update-" + entry.id}>{entry.data.title}</a> : <a href={entryUrl(entry)}>{entry.data.title} <span class="hub-link-arrow" aria-hidden="true">→</span></a>}</h3>
                 <p>{entry.data.description}</p>
               </div>
               <time datetime={entry.data.date.toISOString()}>{formatDate(entry.data.date)}</time>
@@ -190,6 +190,7 @@ const featuredUrl = (entry: Entry) => entry.data.type === "post" ? "#update-" + 
   .hub-journal-summary h3 { font-size: 24px; margin: 0 0 4px; overflow-wrap: anywhere; }
   .hub-journal-summary p { margin: 0; }
   .hub-journal-summary time { font-size: 13px; white-space: nowrap; }
+  .hub-link-arrow { font-family: var(--body); }
   .hub-journal-summary a:hover { text-decoration: underline; }
   .hub-post-body { margin-top: 12px; }
   .hub-progress { display: flex; list-style: none; padding: 0; margin: 0; }
