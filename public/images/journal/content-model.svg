@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="404" viewBox="0 0 640 404" role="img" aria-labelledby="title desc">
+<title id="title">One article, two ways to find it</title><desc id="desc">One Markdown file becomes a single article page. Journal always links to it when published. A related project or company hub may link to the same page.</desc>
+<rect x="1" y="1" width="638" height="402" rx="8" fill="#f3eee6" stroke="#cbc1b4" stroke-width="2"/>
+<path d="M37 34h18l-7 12H30zm23 0h18l-7 12H53z" fill="#f58a17"/>
+<text x="92" y="46" fill="#22211f" font-family="system-ui,sans-serif" font-size="18" font-weight="700" letter-spacing="2">THE CONTENT MODEL</text>
+<g fill="none" stroke="#695b4e" stroke-width="3">
+<path d="M320 135v32m-7-8 7 8 7-8"/>
+<path d="M169 304v-31h151v-37m-7 8 7-8 7 8"/>
+<path d="M471 304v-31H320" stroke-dasharray="7 7"/>
+</g>
+<rect x="136" y="70" width="368" height="65" rx="5" fill="#fffaf4" stroke="#bcae9c" stroke-width="2"/>
+<rect x="136" y="170" width="368" height="65" rx="5" fill="#24211e"/>
+<rect x="36" y="304" width="266" height="63" rx="5" fill="#fffaf4" stroke="#bcae9c" stroke-width="2"/>
+<rect x="338" y="304" width="266" height="63" rx="5" fill="#fffaf4" stroke="#bcae9c" stroke-width="2" stroke-dasharray="7 6"/>
+<g font-family="system-ui,sans-serif" text-anchor="middle" fill="#22211f" font-size="25" font-weight="650">
+<text x="320" y="112">One Markdown file</text><text x="320" y="212" fill="#fffaf4">One article URL</text>
+<text x="169" y="344">Journal</text><text x="471" y="344">Related hub</text>
+</g>
+<text x="540" y="286" font-family="system-ui,sans-serif" text-anchor="middle" fill="#514237" font-size="18">optional link</text>
+</svg>
