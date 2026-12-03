@@ -283,17 +283,47 @@ svg {
 	height: 18px;
 	background: var(--brand-green);
 }
-.stripes i:nth-child(2) {
+.stripes > i:nth-child(2),
+.accent-selector > :where(button:nth-child(2)) i {
 	background: var(--brand-blue);
 }
-.stripes i:nth-child(3) {
+.stripes > i:nth-child(3),
+.accent-selector > :where(button:nth-child(3)) i {
 	background: var(--brand-purple);
 }
-.stripes i:nth-child(4) {
+.stripes > i:nth-child(4),
+.accent-selector > :where(button:nth-child(4)) i {
 	background: var(--brand-red);
 }
-.stripes i:nth-child(5) {
+.stripes > i:nth-child(5),
+.accent-selector > :where(button:nth-child(5)) i {
 	background: var(--brand-orange);
+}
+.accent-selector button {
+	display: grid;
+	place-items: center;
+	position: relative;
+	min-inline-size: 24px;
+	min-block-size: 24px;
+	padding: 0;
+	border: 0;
+	background: transparent;
+	cursor: pointer;
+}
+.accent-selector button:disabled {
+	cursor: default;
+}
+.accent-selector button:focus-visible {
+	outline: 2px solid var(--focus-on-dark);
+	outline-offset: 1px;
+}
+.accent-selector button[aria-pressed="true"]::after {
+	content: "";
+	position: absolute;
+	inset-inline: 5px;
+	inset-block-end: -4px;
+	border-block-end: 2px solid var(--text-inverse);
+	pointer-events: none;
 }
 .stripes.small {
 	gap: 6px;

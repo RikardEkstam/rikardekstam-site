@@ -192,10 +192,10 @@ test("accent fills stay readable and the signature keeps its fixed colours", asy
 	const action = page.locator(".ref-button-primary");
 	await expect(action).toHaveCSS("background-color", "rgb(255, 149, 31)");
 	for (const [theme, base, light, hover] of accents) {
-		await page.locator("html").evaluate((root, name) => {
-			root.style.setProperty("--accent", `var(--brand-${name})`);
-			root.style.setProperty("--on-accent", `var(--on-brand-${name})`);
-		}, theme);
+		await page
+			.getByRole("group", { name: "Site accent colour" })
+			.getByRole("button", { name: new RegExp(`^${theme}`, "i") })
+			.click();
 		await page.mouse.move(0, 0);
 		await expect(action).toHaveCSS(
 			"background-color",
@@ -489,3 +489,70 @@ async function checkDesignImage(page, testInfo, name) {
 		await page.screenshot({ ...options, path: testInfo.outputPath(name) });
 	}
 }
+
+test("the accent follows the tab, not a fresh page session", async ({
+	page,
+	context,
+}) => {
+	await page.goto("/");
+	const selector = page.getByRole("group", { name: "Site accent colour" });
+	const orange = selector.getByRole("button", { name: "Orange (default)" });
+	const blue = selector.getByRole("button", { name: "Blue" });
+	const purple = selector.getByRole("button", { name: "Purple" });
+	await expect(orange).toHaveAttribute("aria-pressed", "true");
+	await blue.focus();
+	await page.keyboard.press("Space");
+	await expect(blue).toHaveAttribute("aria-pressed", "true");
+	await expect(orange).toHaveAttribute("aria-pressed", "false");
+	await expect(page.locator("html")).toHaveAttribute("data-accent", "blue");
+
+	await page
+		.getByRole("navigation", { name: "Main navigation" })
+		.getByRole("link", { name: "About" })
+		.click();
+	await expect(page).toHaveURL(/\/about\/$/);
+	await expect(blue).toHaveAttribute("aria-pressed", "true");
+	await page.reload();
+	await expect(blue).toHaveAttribute("aria-pressed", "true");
+
+	const freshTab = await context.newPage();
+	await freshTab.goto(page.url());
+	await expect(
+		freshTab.getByRole("button", { name: "Orange (default)" }),
+	).toHaveAttribute("aria-pressed", "true");
+	await freshTab.close();
+
+	await purple.click();
+	await page.goBack();
+	await expect(purple).toHaveAttribute("aria-pressed", "true");
+	await orange.click();
+	await page.reload();
+	await expect(orange).toHaveAttribute("aria-pressed", "true");
+	expect(
+		await page.evaluate(() => ({
+			local: localStorage.getItem("in-progress-accent"),
+			session: sessionStorage.getItem("in-progress-accent"),
+		})),
+	).toEqual({ local: null, session: null });
+});
+
+test("invalid or unavailable session storage does not break the accent switch", async ({
+	page,
+}) => {
+	await page.addInitScript(() => {
+		const originalGetItem = Storage.prototype.getItem;
+		Storage.prototype.getItem = function (key) {
+			if (key === "in-progress-accent") return "invalid";
+			return originalGetItem.call(this, key);
+		};
+		Storage.prototype.setItem = () => {
+			throw new Error("storage unavailable");
+		};
+	});
+	await page.goto("/");
+	await expect(
+		page.getByRole("button", { name: "Orange (default)" }),
+	).toHaveAttribute("aria-pressed", "true");
+	await page.getByRole("button", { name: "Purple" }).click();
+	await expect(page.locator("html")).toHaveAttribute("data-accent", "purple");
+});
