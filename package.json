@@ -8,12 +8,13 @@
 		"build": "astro check && astro build",
 		"preview": "astro preview --host 0.0.0.0",
 		"test": "node --test --test-isolation=none tests/*.test.mjs",
-		"verify": "npm run check && npm run build && npm test",
+		"verify": "npm run check && npm run check:colours && npm run build && npm test",
 		"test:browser": "playwright test",
 		"format": "biome format --write .",
 		"format:check": "biome format .",
 		"lint": "biome lint .",
-		"check": "biome check ."
+		"check": "biome check .",
+		"check:colours": "node scripts/check-css-colours.mjs"
 	},
 	"engines": {
 		"node": "26.x"
@@ -31,6 +32,7 @@
 	"devDependencies": {
 		"@axe-core/playwright": "^4.14.0",
 		"@biomejs/biome": "2.6.8",
-		"@playwright/test": "^1.65.1"
+		"@playwright/test": "^1.65.1",
+		"css-tree": "3.2.1"
 	}
 }
