@@ -79,7 +79,8 @@ A populated project layout fixture.`,
 			`type: ${type}`,
 			`title: ${title}`,
 			"description: Synthetic featured entry.",
-			"date: 2026-01-08",
+			// Keep these older than the existing homepage activity fixtures.
+			"date: 2025-12-01",
 			"draft: false",
 			"projects: [layout-project]",
 		];
