@@ -11,6 +11,7 @@ import "../styles/reference.css";
 import { site } from "../config";
 import { publishedContent } from "../lib/content";
 import Stripes from "../components/Stripes.astro";
+import Analytics from "@vercel/analytics/astro";
 interface Props {
   title?: string;
   description?: string;
@@ -83,6 +84,7 @@ const nav = [
         href="/rss.xml"
       />
     )}
+    <Analytics />
   </head>
   <body class:list={{ "reference-home": path === "/" }}>
     <a class="skip-link" href="#main">
