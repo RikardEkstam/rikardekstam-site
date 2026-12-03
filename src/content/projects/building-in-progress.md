@@ -1,6 +1,6 @@
 ---
 title: "Building In Progress"
-description: "How I built a personal site to show work as it happens, from frontend decisions to the products and companies behind them."
+description: "From a Vite landing page to an Astro site that documents my work. See how one Markdown article can appear in the Journal and a project hub without duplication."
 draft: false
 status: building
 featured: true
