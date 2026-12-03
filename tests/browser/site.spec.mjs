@@ -339,3 +339,108 @@ test("production links the project log and article and copies code", async ({
 		page.getByRole("heading", { name: "Published test project", level: 1 }),
 	).toBeVisible();
 });
+
+for (const width of [375, 1440]) {
+	test(`design contracts: featured card fallback and project layout at ${width}px`, async ({
+		page,
+	}, testInfo) => {
+		test.skip(
+			testInfo.project.name !== "production",
+			"Needs isolated published fixtures.",
+		);
+		await page.setViewportSize({ width, height: 1000 });
+		await page.goto("/");
+		await page.evaluate(() => document.fonts.ready);
+
+		const fallback = page.locator(
+			'#projects a[href="/projects/no-cover-project/"]',
+		);
+		const title = fallback.getByRole("heading", {
+			name: "A deliberately long featured project title without a cover image",
+		});
+		await expect(title).toBeVisible();
+		await expect(title).toHaveCSS("white-space", "normal");
+		await expect(fallback.locator(".ref-project-frame")).toBeVisible();
+		await expect(fallback.locator(".art-notebook")).toBeVisible();
+		await expect(fallback.locator("img")).toHaveCount(0);
+		// The approved heading is slanted; measure its text box before transforms.
+		expect(
+			await title.evaluate(
+				(element) => element.scrollWidth - element.clientWidth,
+			),
+		).toBeLessThanOrEqual(1);
+		await expectNoPageOverflow(page, "/");
+		await page.screenshot({
+			path: testInfo.outputPath(`design-review-home-${width}.png`),
+			fullPage: true,
+			animations: "disabled",
+		});
+		await fallback.focus();
+		await expect(fallback).toBeFocused();
+		await page.keyboard.press("Enter");
+		await expect(page).toHaveURL(/\/projects\/no-cover-project\/$/);
+		await expect(page.getByRole("heading", { level: 1 })).toHaveText(
+			"A deliberately long featured project title without a cover image",
+		);
+
+		await page.goto("/projects/layout-project/");
+		await page.evaluate(() => document.fonts.ready);
+		const ids = await page
+			.locator(".hub-sections section[id]")
+			.evaluateAll((sections) => sections.map((section) => section.id));
+		expect(ids).toEqual([
+			"overview",
+			"featured-content",
+			"episodes",
+			"journal",
+			"progress",
+			"resources",
+			"lessons",
+			"related",
+		]);
+		const navTargets = await page
+			.getByRole("navigation", { name: "Project navigation" })
+			.getByRole("link")
+			.evaluateAll((links) => links.map((link) => link.hash.slice(1)));
+		expect(navTargets).toEqual([
+			"overview",
+			"episodes",
+			"journal",
+			"resources",
+			"progress",
+		]);
+		expect(navTargets.every((target) => ids.includes(target))).toBe(true);
+		const journal = page.locator("#journal");
+		const progress = page.locator("#progress");
+		expect((await journal.boundingBox()).y).toBeLessThan(
+			(await progress.boundingBox()).y,
+		);
+
+		const featured = page.locator("#featured-content .hub-feature-card");
+		await expect(featured.getByRole("heading")).toHaveText([
+			"Fixture introduction",
+			"Fixture update",
+			"Fixture article",
+		]);
+		const cards = await Promise.all(
+			(await featured.all()).map((card) => card.boundingBox()),
+		);
+		const [lead, second, third] = cards;
+		if (width === 1440) {
+			expect(lead.width).toBeGreaterThan(second.width);
+			expect(lead.x + lead.width).toBeLessThanOrEqual(second.x);
+			expect(Math.abs(second.x - third.x)).toBeLessThan(1);
+			expect(third.y).toBeGreaterThan(second.y);
+		} else {
+			expect(Math.abs(lead.x - second.x)).toBeLessThan(1);
+			expect(second.y).toBeGreaterThanOrEqual(lead.y + lead.height);
+			expect(third.y).toBeGreaterThanOrEqual(second.y + second.height);
+		}
+		await expectNoPageOverflow(page, "/projects/layout-project/");
+		await page.screenshot({
+			path: testInfo.outputPath(`design-review-project-${width}.png`),
+			fullPage: true,
+			animations: "disabled",
+		});
+	});
+}
