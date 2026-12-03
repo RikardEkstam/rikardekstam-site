@@ -1,6 +1,25 @@
 ---
 import Base from "../layouts/Base.astro";
 import { site } from "../config";
+
+const contactPaths = [
+  {
+    title: "Frontend & product work",
+    description: "Need help with a frontend feature, a design system or an existing interface? I work alongside product teams through my consultancy, Tricera Operations.",
+    action: "Visit Tricera Operations",
+    href: "https://triceraops.com/",
+    about: "About Tricera Operations",
+    aboutHref: "/companies/tricera-operations/",
+  },
+  {
+    title: "Company building & partnerships",
+    description: "Building a company or exploring a partnership? Holon Holding brings together the companies and ventures I’m building.",
+    action: "Visit Holon Holding",
+    href: "https://holonholding.se/",
+    about: "About Holon Holding",
+    aboutHref: "/companies/holon-holding/",
+  },
+] as const;
 ---
 
 <Base
@@ -42,19 +61,81 @@ import { site } from "../config";
         <span>SPACE TO THINK. ROOM TO BUILD.</span>
       </div>
     </div>
-    <section id="contact" class="contact-panel">
-      <div>
-        <p class="eyebrow">GOOD THINGS START WITH A CONVERSATION</p>
-        <h2>Let’s connect.</h2>
-        <p>
-          Have a shared interest or something you’re building?
-          <br />
-          You can find me on GitHub.
-        </p>
+    <section id="contact" class="contact-panel" aria-labelledby="contact-title">
+      <header class="contact-heading">
+        <p class="eyebrow">LET’S TALK</p>
+        <h2 id="contact-title">Let’s build something together.</h2>
+      </header>
+      <div class="contact-paths">
+        {contactPaths.map((path) => (
+          <article class="contact-path">
+            <h3>{path.title}</h3>
+            <p>{path.description}</p>
+            <div class="contact-actions">
+              <a class="button primary contact-primary" href={path.href}>
+                {path.action} <span aria-hidden="true">→</span>
+              </a>
+              <a class="contact-secondary" href={path.aboutHref}>
+                {path.about} <span aria-hidden="true">→</span>
+              </a>
+            </div>
+          </article>
+        ))}
       </div>
-      <a class="button primary" href={site.github}>
-        Find me on GitHub <span aria-hidden="true">↗</span>
+      <a class="contact-secondary contact-github" href={site.github}>
+        Find me on GitHub <span aria-hidden="true">→</span>
       </a>
     </section>
   </div>
 </Base>
+
+<style>
+  .contact-panel { display: block; scroll-margin-top: 42px; }
+  .contact-heading h2 { margin: 8px 0 24px; }
+  .contact-paths {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+  .contact-path {
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    gap: 10px;
+    min-width: 0;
+    padding: clamp(14px, 2.2vw, 26px);
+    border: 1px solid var(--border);
+    border-top: 3px solid var(--accent);
+    background: var(--surface-raised);
+  }
+  .contact-path h3 { margin: 0; font-size: 30px; line-height: 1.08; }
+  .contact-path p { margin: 0; max-width: 52ch; line-height: 1.55; }
+  .contact-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 16px; }
+  .contact-actions .contact-primary {
+    margin: 0;
+    min-height: 44px;
+    min-width: 0;
+    max-width: calc(100% - 8px);
+    flex-shrink: 1;
+    gap: 12px;
+    padding-inline: 14px;
+    white-space: normal;
+    text-align: left;
+  }
+  .contact-secondary {
+    display: inline-flex;
+    min-width: 0;
+    align-items: center;
+    gap: 6px;
+    min-height: 36px;
+    color: var(--text);
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .contact-github { margin-top: 12px; }
+  @media (max-width: 760px) {
+    .contact-paths { grid-template-columns: minmax(0, 1fr); }
+    .contact-heading h2 { font-size: 38px; }
+    .contact-path h3 { font-size: 26px; }
+  }
+</style>
