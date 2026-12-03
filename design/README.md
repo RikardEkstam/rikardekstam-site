@@ -63,6 +63,14 @@ The tree also contains [HubDetail.astro](../src/components/HubDetail.astro). Che
 - Preserve real published relationships and official links. Use the existing visual vocabulary rather than a separate colour category.
 - Verify populated and sparse examples, navigation, links and layout at supported viewport widths.
 
+## Targeted visual checks and reference captures
+
+The browser suite validates the featured card with no cover and a long title, plus the populated project hub's section order, anchor targets, and both the video-led and equal-card featured grids. It checks the wide 1440 px grid and the 375 px stack. The existing suite retains its overflow and accessibility checks at all five supported widths, including empty and stress cases. The new fixtures are generated only in the temporary browser-test build, not in site content.
+
+Run `npm run test:browser -- --project=production --grep "design contracts"` to reproduce full-page homepage and hub reference captures. These captures are **review candidates**, not checked-in or approved pixel baselines. Do not generate or update an expected screenshot from today's output as a substitute for approving a reference.
+
+After explicit approval, stage the six approved PNGs in a read-only private directory. Set `DESIGN_BASELINE_DIR` to that absolute path and rerun the same command with the same Playwright Chromium, system fonts and rendering environment. The comparison mode rejects missing references and checks for zero differing pixels under that renderer; it does not refresh expected PNGs. Do not use snapshot update flags. Actual and diff outputs stay in local test results. Without the directory, CI still enforces the structural checks and produces candidates; it does **not** claim a pixel comparison. Keep fixture images/readbacks out of public release artifacts.
+
 ## Global constraints
 
 - DS-007 — Use semantic tokens and approved exceptions for accent and neutral colours. The official palette and the migration inventory belong to #19. Do not add a competing palette or duplicate token definitions. Decorative artwork, third-party logos, status colours and accessible functional exceptions require appropriate handling. The plain-stylesheet token check below applies to DS-007; computed styling and other file formats still require review.

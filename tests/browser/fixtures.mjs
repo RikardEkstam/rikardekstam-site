@@ -31,6 +31,7 @@ export const test = base.extend({
 						"stress-article.md",
 						`---\ntype: article\ntitle: Long code sample\ndescription: A wide code sample in a narrow article.\ndate: 2026-01-02\ndraft: false\n---\n\n## Example\n\n\`\`\`js\nconst value = "${"wide".repeat(60)}";\n\`\`\`\n`,
 					);
+					await addDesignContractContent(put);
 				}
 				await build({ SITE_INDEXABLE: String(production) });
 				await serve(dist, use);
@@ -40,6 +41,58 @@ export const test = base.extend({
 	],
 	baseURL: async ({ fixtureURL }, use) => use(fixtureURL),
 });
+
+// These pages exist only in the temporary production-mode test build.
+async function addDesignContractContent(put) {
+	await put(
+		"projects",
+		"layout-project.md",
+		`---
+title: Layout contract project
+description: Synthetic reference for section order and featured content.
+status: building
+draft: false
+image: /images/workspace.jpg
+imageAlt: Laptop and plants
+introVideo: layout-video
+featuredEntries: [layout-note, layout-video, layout-article]
+episodes: [layout-video]
+progress: [{title: First milestone, status: current}]
+resources: [{label: Example resource, url: https://example.com/resource}]
+lessons: [Keep optional sections optional.]
+companyRelations: [{company: test-company, role: developed-by}]
+---
+A populated project layout fixture.`,
+	);
+	await put(
+		"projects",
+		"no-cover-project.md",
+		"---\ntitle: A deliberately long featured project title without a cover image\ndescription: Synthetic reference for the artwork fallback.\nstatus: building\ndraft: false\nfeatured: true\nfeaturedEntries: [layout-note, layout-article, layout-guide]\n---\nA featured project without a cover.",
+	);
+	for (const [id, type, title] of [
+		["layout-video", "video", "Fixture introduction"],
+		["layout-note", "post", "Fixture update"],
+		["layout-article", "article", "Fixture article"],
+		["layout-guide", "article", "Fixture guide"],
+	]) {
+		const source = [
+			"---",
+			`type: ${type}`,
+			`title: ${title}`,
+			"description: Synthetic featured entry.",
+			// Keep these older than the existing homepage activity fixtures.
+			"date: 2025-12-01",
+			"draft: false",
+			id === "layout-video"
+				? "projects: [layout-project]"
+				: "projects: [layout-project, no-cover-project]",
+		];
+		if (type === "video")
+			source.push("externalUrl: https://www.youtube.com/watch?v=abcdefghijk");
+		source.push("---", "Visual contract fixture.");
+		await put("entries", `${id}.md`, source.join("\n"));
+	}
+}
 
 async function serve(root, use) {
 	const mime = {
