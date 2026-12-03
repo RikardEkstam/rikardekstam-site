@@ -178,6 +178,130 @@ test("preview explains design examples and restores keyboard focus", async ({
 	await expect(example).toBeFocused();
 });
 
+test("accent fills stay readable and the signature keeps its fixed colours", async ({
+	page,
+}) => {
+	await page.goto("/");
+	const accents = [
+		["green", [103, 172, 48], [126, 184, 79], [93, 155, 43]],
+		["blue", [20, 138, 209], [55, 156, 216], [18, 124, 188]],
+		["purple", [149, 82, 178], [165, 108, 190], [134, 74, 160]],
+		["red", [237, 78, 67], [240, 105, 95], [213, 70, 60]],
+		["orange", [255, 149, 31], [255, 165, 65], [230, 134, 28]],
+	];
+	const action = page.locator(".ref-button-primary");
+	await expect(action).toHaveCSS("background-color", "rgb(255, 149, 31)");
+	for (const [theme, base, light, hover] of accents) {
+		await page.locator("html").evaluate((root, name) => {
+			root.style.setProperty("--accent", `var(--brand-${name})`);
+			root.style.setProperty("--on-accent", `var(--on-brand-${name})`);
+		}, theme);
+		await page.mouse.move(0, 0);
+		await expect(action).toHaveCSS(
+			"background-color",
+			`rgb(${base.join(", ")})`,
+		);
+		await expect(page.locator(".ref-tagline")).toHaveCSS(
+			"background-color",
+			`rgb(${base.join(", ")})`,
+		);
+		const stripes = await page
+			.locator(".site-header .stripes i")
+			.evaluateAll((elements) =>
+				elements.map((el) => getComputedStyle(el).backgroundColor),
+			);
+		expect(stripes).toEqual(accents.map(([, rgb]) => `rgb(${rgb.join(", ")})`));
+		const colours = await action.evaluate((el) => {
+			const canvas = document.createElement("canvas");
+			const ctx = canvas.getContext("2d", { willReadFrequently: true });
+			const rgb = (colour) => {
+				ctx.fillStyle = colour;
+				ctx.fillRect(0, 0, 1, 1);
+				return Array.from(ctx.getImageData(0, 0, 1, 1).data).slice(0, 3);
+			};
+			const style = getComputedStyle(el);
+			return {
+				text: rgb(style.color),
+				light: rgb(style.getPropertyValue("--accent-light")),
+				gradient: style.backgroundImage,
+			};
+		});
+		const text = theme === "purple" ? [255, 255, 255] : [0, 0, 0];
+		expect(colours.text).toEqual(text);
+		expect(colours.light).toEqual(light);
+		expect(colours.gradient).toMatch(/linear-gradient\(110deg/);
+		expect(colours.gradient).toContain("35%");
+		expect(colours.gradient).toContain("0.06");
+		expect(contrast(text, base)).toBeGreaterThanOrEqual(4.5);
+		expect(contrast([0, 0, 0], colours.light)).toBeGreaterThanOrEqual(4.5);
+		expect(
+			contrast(
+				text,
+				base.map((value) => value * 0.94),
+			),
+		).toBeGreaterThanOrEqual(4.5);
+		expect(contrast(text, hover)).toBeGreaterThanOrEqual(4.5);
+		await action.hover();
+		await expect(action).toHaveCSS("background-image", "none");
+		await expect
+			.poll(() =>
+				action.evaluate((el) => {
+					const canvas = document.createElement("canvas");
+					const ctx = canvas.getContext("2d");
+					ctx.fillStyle = getComputedStyle(el).backgroundColor;
+					ctx.fillRect(0, 0, 1, 1);
+					return Array.from(ctx.getImageData(0, 0, 1, 1).data).slice(0, 3);
+				}),
+			)
+			.toEqual(hover);
+	}
+});
+
+function contrast(first, second) {
+	const luminance = (rgb) =>
+		rgb.reduce((sum, channel, index) => {
+			const value = channel / 255;
+			const linear =
+				value <= 0.04045 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4;
+			return sum + linear * [0.2126, 0.7152, 0.0722][index];
+		}, 0);
+	const a = luminance(first) + 0.05;
+	const b = luminance(second) + 0.05;
+	return Math.max(a, b) / Math.min(a, b);
+}
+
+test("keyboard focus survives the shaped homepage cards", async ({ page }) => {
+	await page.goto("/");
+	const focused = new Set();
+	const targets = [".ref-project", ".ref-update", ".ref-company"];
+	for (let tab = 0; tab < 50 && focused.size < targets.length; tab++) {
+		await page.keyboard.press("Tab");
+		const mark = await page.evaluate((selectors) => {
+			const el = document.activeElement;
+			const target = selectors.find((selector) => el.matches(selector));
+			if (!target || !el.matches(":focus-visible")) return null;
+			if (target === ".ref-project") {
+				const style = getComputedStyle(el);
+				return { target, indicator: style.outline, background: "cream" };
+			}
+			const style =
+				target === ".ref-update"
+					? getComputedStyle(el, "::before")
+					: getComputedStyle(el.querySelector(".ref-company-inner"));
+			return {
+				target,
+				indicator: style.boxShadow,
+				background: style.backgroundColor,
+			};
+		}, targets);
+		if (!mark) continue;
+		expect(mark.indicator).toContain("rgb(101, 101, 94)");
+		expect(mark.indicator).toContain("3px");
+		focused.add(mark.target);
+	}
+	expect([...focused].sort()).toEqual(targets.sort());
+});
+
 test("production links the project log and article and copies code", async ({
 	page,
 	context,

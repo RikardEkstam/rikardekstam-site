@@ -146,18 +146,19 @@ const featuredUrl = (entry: Entry) => entry.data.type === "post" ? "#update-" + 
   .hub-hero { display: grid; gap: 24px; align-items: center; padding: 24px 0; }
   .hub-hero.with-media { grid-template-columns: minmax(0, 43fr) minmax(0, 57fr); }
   .hub-hero-copy { min-width: 0; }
-  .hub-kicker { display: inline-block; background: var(--orange); color: var(--ink); padding: 4px 24px; transform: skew(-22deg); font: 800 italic 22px / 1.2 var(--display); text-transform: uppercase; }
+  .hub-kicker { display: inline-block; background: var(--accent); color: var(--on-accent); padding: 4px 24px; transform: skew(-22deg); font: 800 italic 22px / 1.2 var(--display); text-transform: uppercase; }
   .hub-hero h1 { font-size: clamp(52px, 6.5vw, 94px); line-height: .95; overflow-wrap: anywhere; margin-bottom: 16px; }
-  .hub-lead { border-left: 3px solid var(--orange); padding-left: 14px; max-width: 48ch; font-size: 18px; }
+  .hub-lead { border-left: 3px solid var(--accent-light); padding-left: 14px; max-width: 48ch; font-size: 18px; }
   .hub-actions { display: flex; flex-wrap: wrap; gap: 12px; margin: 20px 4px; }
   .hub-actions .button { white-space: normal; gap: 10px; }
-  .hub-hero-media { position: relative; background: var(--ink); clip-path: polygon(12% 0, 100% 0, 100% 92%, 94% 100%, 0 100%); padding: 0 5% 0 12%; }
+  .hub-hero-media { position: relative; background: var(--surface-dark-raised); clip-path: polygon(12% 0, 100% 0, 100% 92%, 94% 100%, 0 100%); padding: 0 5% 0 12%; }
   .hub-hero-media img { width: 100%; aspect-ratio: 16 / 10; object-fit: contain; }
   .hub-hero-media a { display: block; position: relative; }
-  .hub-play { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); border: 2px solid white; color: white; background: #20211e; border-radius: 50%; padding: 12px 16px; }
-  .hub-nav { display: flex; flex-wrap: wrap; gap: 4px 12px; border-bottom: 1px solid var(--orange); margin: 8px 0 36px; }
+  .hub-play { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); border: 2px solid var(--text-inverse); color: var(--text-inverse); background: var(--surface-dark); border-radius: 50%; padding: 12px 16px; }
+  .hub-hero-media a:focus-visible .hub-play { outline: 3px solid var(--focus-on-light); outline-offset: 3px; box-shadow: 0 0 0 3px var(--text-inverse); }
+  .hub-nav { display: flex; flex-wrap: wrap; gap: 4px 12px; border-bottom: 1px solid var(--accent-light); margin: 8px 0 36px; }
   .hub-nav a { font: 700 italic 20px / 1 var(--display); padding: 13px 22px; text-transform: uppercase; min-height: 44px; }
-  .hub-nav a:first-child, .hub-nav a:hover { background: var(--ink); color: var(--paper); }
+  .hub-nav a:first-child, .hub-nav a:is(:hover, :focus-visible) { background: var(--surface-dark); color: var(--text-inverse); }
   .hub-sections { display: grid; grid-template-columns: minmax(0, 1fr); gap: 38px; }
   .hub-sections :global(.section-heading) { min-width: 0; padding-inline: 8px; }
   .hub-sections :global(.section-heading h2) { white-space: normal; min-width: 0; overflow-wrap: anywhere; }
@@ -169,16 +170,16 @@ const featuredUrl = (entry: Entry) => entry.data.type === "post" ? "#update-" + 
   .hub-nav a { overflow-wrap: anywhere; }
   .hub-sections section { min-width: 0; scroll-margin-top: 20px; }
   .hub-overview { display: grid; grid-template-columns: minmax(0, 1fr) minmax(180px, 260px); gap: 28px; align-items: start; }
-  .hub-facts, .hub-panel, .hub-journal-row, .hub-link-list { border: 1px solid #c9ab8b; padding: 16px; margin: 0; }
+  .hub-facts, .hub-panel, .hub-journal-row, .hub-link-list { border: 1px solid var(--border); padding: 16px; margin: 0; }
   .hub-facts div + div { margin-top: 12px; }
   .hub-facts dt { font-weight: 600; }
   .hub-facts dd { margin: 2px 0 0; }
   .hub-featured, .hub-related { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 14px; }
-  .hub-feature-card, .hub-related-card { display: grid; gap: 10px; align-content: start; background: var(--ink); color: var(--paper); border: 1px solid #c9ab8b; padding: 12px; min-width: 0; }
+  .hub-feature-card, .hub-related-card { display: grid; gap: 10px; align-content: start; background: var(--surface-dark-raised); color: var(--text-inverse); border: 1px solid var(--accent-light); padding: 12px; min-width: 0; }
   .hub-feature-card img, .hub-related-card img { width: 100%; aspect-ratio: 16 / 9; object-fit: contain; }
   .hub-feature-card h3, .hub-related-card h3 { margin: 4px 0 8px; overflow-wrap: anywhere; }
   .hub-feature-card p, .hub-related-card p { margin-bottom: 6px; }
-  .hub-feature-card .eyebrow, .hub-feature-card span, .hub-related-card span { color: #ffad68; }
+  .hub-feature-card .eyebrow, .hub-feature-card span, .hub-related-card span { color: var(--text-muted-inverse); }
   .hub-featured-asymmetric { grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); grid-template-rows: auto auto; }
   .hub-featured-asymmetric .hub-feature-card:first-child { grid-row: span 2; }
   .hub-featured-asymmetric .hub-feature-card:not(:first-child) { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; }
@@ -193,11 +194,11 @@ const featuredUrl = (entry: Entry) => entry.data.type === "post" ? "#update-" + 
   .hub-post-body { margin-top: 12px; }
   .hub-progress { display: flex; list-style: none; padding: 0; margin: 0; }
   .hub-progress li { position: relative; flex: 1; display: grid; justify-items: center; align-content: start; text-align: center; gap: 6px; padding: 0 5px; min-width: 0; overflow-wrap: anywhere; }
-  .hub-progress li:not(:last-child)::after { content: ""; height: 2px; position: absolute; left: 50%; right: -50%; top: 12px; background: #a7a29a; }
-  .hub-progress li.done::after { background: var(--orange); }
-  .hub-progress-dot { display: grid; place-items: center; width: 26px; height: 26px; border: 2px solid #827d76; background: var(--paper); border-radius: 50%; z-index: 1; }
-  .done .hub-progress-dot { background: var(--orange); border-color: var(--orange); color: var(--ink); }
-  .current .hub-progress-dot { border: 4px double var(--orange); }
+  .hub-progress li:not(:last-child)::after { content: ""; height: 2px; position: absolute; left: 50%; right: -50%; top: 12px; background: var(--border); }
+  .hub-progress li.done::after { background: var(--status-progress); }
+  .hub-progress-dot { display: grid; place-items: center; width: 26px; height: 26px; border: 2px solid var(--border-functional); background: var(--surface-raised); border-radius: 50%; z-index: 1; }
+  .done .hub-progress-dot { background: var(--status-progress); color: var(--on-status-progress); }
+  .current .hub-progress-dot { border: 4px double var(--border-functional); }
   .hub-support { display: grid; gap: 24px; }
   .hub-support-pair { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .hub-link-list { list-style: none; }
