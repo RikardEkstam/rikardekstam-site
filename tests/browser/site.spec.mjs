@@ -370,11 +370,7 @@ for (const width of [375, 1440]) {
 			),
 		).toBeLessThanOrEqual(1);
 		await expectNoPageOverflow(page, "/");
-		await page.screenshot({
-			path: testInfo.outputPath(`design-review-home-${width}.png`),
-			fullPage: true,
-			animations: "disabled",
-		});
+		await checkDesignImage(page, testInfo, `design-review-home-${width}.png`);
 		await fallback.focus();
 		await expect(fallback).toBeFocused();
 		await page.keyboard.press("Enter");
@@ -382,6 +378,31 @@ for (const width of [375, 1440]) {
 		await expect(page.getByRole("heading", { level: 1 })).toHaveText(
 			"A deliberately long featured project title without a cover image",
 		);
+
+		const equalCards = page.locator("#featured-content .hub-feature-card");
+		await expect(equalCards.getByRole("heading")).toHaveText([
+			"Fixture update",
+			"Fixture article",
+			"Fixture guide",
+		]);
+		const [firstEqual, secondEqual, thirdEqual] = await Promise.all(
+			(await equalCards.all()).map((card) => card.boundingBox()),
+		);
+		for (const [previous, next] of [
+			[firstEqual, secondEqual],
+			[secondEqual, thirdEqual],
+		]) {
+			expect(Math.abs(previous.width - next.width)).toBeLessThan(1);
+			if (width === 1440) {
+				expect(Math.abs(previous.y - next.y)).toBeLessThan(1);
+				expect(previous.x + previous.width).toBeLessThanOrEqual(next.x + 1);
+			} else {
+				expect(Math.abs(previous.x - next.x)).toBeLessThan(1);
+				expect(previous.y + previous.height).toBeLessThanOrEqual(next.y + 1);
+			}
+		}
+		await expectNoPageOverflow(page, "/projects/no-cover-project/");
+		await checkDesignImage(page, testInfo, `design-review-equal-${width}.png`);
 
 		await page.goto("/projects/layout-project/");
 		await page.evaluate(() => document.fonts.ready);
@@ -437,10 +458,34 @@ for (const width of [375, 1440]) {
 			expect(third.y).toBeGreaterThanOrEqual(second.y + second.height);
 		}
 		await expectNoPageOverflow(page, "/projects/layout-project/");
-		await page.screenshot({
-			path: testInfo.outputPath(`design-review-project-${width}.png`),
-			fullPage: true,
-			animations: "disabled",
-		});
+		await checkDesignImage(
+			page,
+			testInfo,
+			`design-review-project-${width}.png`,
+		);
 	});
+}
+
+async function checkDesignImage(page, testInfo, name) {
+	await page.evaluate(() => document.fonts.ready);
+	// Full-page Chromium captures need all fixture images, including lazy ones.
+	await page.locator("img").evaluateAll(async (images) => {
+		await Promise.all(
+			images.map((image) => {
+				image.loading = "eager";
+				return image.decode();
+			}),
+		);
+	});
+	const options = {
+		fullPage: true,
+		animations: "disabled",
+		caret: "hide",
+		scale: "css",
+	};
+	if (process.env.DESIGN_BASELINE_DIR) {
+		await expect(page).toHaveScreenshot(name, { ...options, maxDiffPixels: 0 });
+	} else {
+		await page.screenshot({ ...options, path: testInfo.outputPath(name) });
+	}
 }

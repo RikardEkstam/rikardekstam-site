@@ -67,12 +67,13 @@ A populated project layout fixture.`,
 	await put(
 		"projects",
 		"no-cover-project.md",
-		"---\ntitle: A deliberately long featured project title without a cover image\ndescription: Synthetic reference for the artwork fallback.\nstatus: building\ndraft: false\nfeatured: true\n---\nA featured project without a cover.",
+		"---\ntitle: A deliberately long featured project title without a cover image\ndescription: Synthetic reference for the artwork fallback.\nstatus: building\ndraft: false\nfeatured: true\nfeaturedEntries: [layout-note, layout-article, layout-guide]\n---\nA featured project without a cover.",
 	);
 	for (const [id, type, title] of [
 		["layout-video", "video", "Fixture introduction"],
 		["layout-note", "post", "Fixture update"],
 		["layout-article", "article", "Fixture article"],
+		["layout-guide", "article", "Fixture guide"],
 	]) {
 		const source = [
 			"---",
@@ -82,7 +83,9 @@ A populated project layout fixture.`,
 			// Keep these older than the existing homepage activity fixtures.
 			"date: 2025-12-01",
 			"draft: false",
-			"projects: [layout-project]",
+			id === "layout-video"
+				? "projects: [layout-project]"
+				: "projects: [layout-project, no-cover-project]",
 		];
 		if (type === "video")
 			source.push("externalUrl: https://www.youtube.com/watch?v=abcdefghijk");
