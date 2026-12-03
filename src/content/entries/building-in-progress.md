@@ -2,6 +2,7 @@
 title: "Building In Progress: From a Vite Page to a Content Model"
 description: "Why I moved my personal site from a single TypeScript page to Astro, and how one article can show up in more than one place."
 type: article
+projects: [building-in-progress]
 date: 2026-12-03
 draft: false
 tags: [Astro, TypeScript, Frontend]
