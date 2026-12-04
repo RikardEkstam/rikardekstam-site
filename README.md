@@ -48,15 +48,15 @@ Repository: public `RikardEkstam/rikardekstam-site`; branch `main`, as created b
 
 The Actions workflow runs type checks, a static build, isolated content integration tests and Chromium browser tests. Configure its `verify` check as required on main when repository settings are available. Verify the Vercel Git connection before relying on automatic deployments; no deployment token belongs in this repo.
 
-Default build settings: `SITE_URL=https://rikardekstam-site.vercel.app`, `SITE_INDEXABLE=false`. Set `SITE_URL` to the actual assigned project alias if it differs. Leave previews unindexed. Noindex controls search indexing, not access; do not put private content in a public build.
+Default build settings: `SITE_URL=https://rikardekstam.com`, `SITE_INDEXABLE=false`. Vercel production always uses the permanent origin. A local build may override the origin with `SITE_URL`; Vercel previews remain unindexed. Noindex controls search indexing, not access; do not put private content in a public build.
 
-The static sitemap includes `/projects/`, `/companies/`, `/ip/`, and `/journal/` even when their collections have no published entries. Each URL serves a real empty-state page. Only generated detail pages appear alongside those indexes, so drafts and missing detail routes stay out of the sitemap. Builds with `SITE_INDEXABLE=false` still generate the sitemap files, but `robots.txt` only advertises them when indexing is enabled.
+The static sitemap lists populated collections and public detail pages only. Empty index routes keep their normal empty-state pages, but they are excluded from the sitemap. Project and company hubs and journal articles expose JSON-LD from their published page data; scripts are not required to read content or follow links. Builds with `SITE_INDEXABLE=false` still generate the sitemap files, but `robots.txt` only advertises them when indexing is enabled.
 
 ## Launch on rikardekstam.com
 
 1. Review actual projects, biography, images and contact information.
 2. Add `rikardekstam.com` and `www.rikardekstam.com` in Vercel. Apply the DNS records Vercel provides; preserve unrelated DNS records, including email. Configure a permanent redirect from www to the apex.
-3. Set **production only** `SITE_URL=https://rikardekstam.com` and `SITE_INDEXABLE=true`, then rebuild. Canonicals, social metadata, RSS and sitemaps use that origin. Preview builds remain `SITE_INDEXABLE=false`.
+3. After explicit approval, set **production only** `SITE_INDEXABLE=true`, then rebuild. Canonicals, social metadata, RSS and sitemaps use that origin. Preview builds remain `SITE_INDEXABLE=false`.
 4. Verify HTTPS, redirects, metadata, links, images and RSS on the actual domain. Submit the sitemap if desired. The domain is not changed by the initial temporary deployment.
 5. Roll back to the previous known-good Vercel deployment if needed; confirm automatic production domain assignment afterward.
 

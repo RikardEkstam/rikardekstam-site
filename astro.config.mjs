@@ -1,12 +1,15 @@
 import mdx from "@astrojs/mdx";
-import sitemap from "@astrojs/sitemap";
 import { defineConfig } from "astro/config";
 
-const site = process.env.SITE_URL || "https://rikardekstam-site.vercel.app";
+const permanentOrigin = "https://rikardekstam.com";
+const site =
+	process.env.VERCEL_ENV === "production"
+		? permanentOrigin
+		: process.env.SITE_URL || permanentOrigin;
 export default defineConfig({
 	site,
 	output: "static",
 	trailingSlash: "always",
-	integrations: [mdx(), sitemap()],
+	integrations: [mdx()],
 	markdown: { shikiConfig: { theme: "github-dark" } },
 });

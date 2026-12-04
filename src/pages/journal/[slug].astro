@@ -2,6 +2,7 @@
 import { render } from "astro:content";
 import Base from "../../layouts/Base.astro";
 import { publishedContent, formatDate, hubsForEntry, hubUrl } from "../../lib/content";
+import type { PageEntity } from "../../lib/structured-data";
 export async function getStaticPaths() {
   const content = await publishedContent();
   return content.journal.map((article) => ({ params: { slug: article.id }, props: { article, hubs: hubsForEntry(article, content) } }));
@@ -9,6 +10,14 @@ export async function getStaticPaths() {
 const { article, hubs } = Astro.props;
 const { Content, headings } = await render(article);
 const toc = headings.filter((h) => h.depth === 2 || h.depth === 3);
+const entity: PageEntity = {
+  kind: "article",
+  date: article.data.date,
+  updated: article.data.updated,
+  hubs: hubs
+    .filter((hub) => hub.collection === "projects" || hub.collection === "companies")
+    .map((hub) => ({ path: hubUrl(hub), kind: hub.collection === "projects" ? "project" : "company" })),
+};
 ---
 
 <Base
@@ -16,6 +25,7 @@ const toc = headings.filter((h) => h.depth === 2 || h.depth === 3);
   description={article.data.description}
   article
   date={article.data.date}
+  entity={entity}
 >
   <div class="page-wrap interior">
     <a class="back-link" href="/journal/">

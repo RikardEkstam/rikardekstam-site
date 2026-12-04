@@ -42,7 +42,7 @@ const navigation = [
 ].filter(item => item.show);
 const featuredUrl = (entry: Entry) => entry.data.type === "post" ? "#update-" + entry.id : entryUrl(entry);
 ---
-<Base title={data.title} description={data.description}>
+<Base title={data.title} description={data.description} entity={{ kind: "project", status: statuses[data.status] }}>
   <div class="project-hub reference-canvas">
     <a class="back-link" href="/projects/">← All projects</a>
     <header class:list={["hub-hero", { "with-media": data.image }]}>
