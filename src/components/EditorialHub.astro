@@ -38,7 +38,7 @@ const navigation = [
   { id: "resources", label: "Resources", show: data.resources.length > 0 },
 ].filter(item => item.show);
 ---
-<Base title={data.title} description={data.description}>
+<Base title={data.title} description={data.description} entity={company ? { kind: "company" } : undefined}>
   <div class="editorial-hub reference-canvas">
     <a class="back-link" href={company ? "/companies/" : "/ip/"}>{company ? "← All companies" : "← All IP"}</a>
     <header class:list={["hub-hero", { "with-media": data.image }]}>

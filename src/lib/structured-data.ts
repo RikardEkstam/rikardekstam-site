@@ -1,8 +1,17 @@
 import { site } from "../config";
 
+type HubEntity = { kind: "project" | "company"; path: string };
+
 export type PageEntity =
 	| { kind: "project"; status: string }
-	| { kind: "article"; date: Date; updated?: Date; projectPaths: string[] };
+	| { kind: "company" }
+	| { kind: "article"; date: Date; updated?: Date; hubs: HubEntity[] };
+
+function hubEntityId(url: URL, kind: HubEntity["kind"]) {
+	const id = new URL(url);
+	id.hash = kind === "company" ? "organization" : "project";
+	return id.href;
+}
 
 export function pageStructuredData({
 	canonical,
@@ -38,9 +47,16 @@ export function pageStructuredData({
 		return {
 			...base,
 			"@type": "CreativeWork",
-			"@id": `${canonical.href}#project`,
+			"@id": hubEntityId(canonical, "project"),
 			name: title,
 			creativeWorkStatus: entity.status,
+		};
+	if (entity?.kind === "company")
+		return {
+			...base,
+			"@type": "Organization",
+			"@id": hubEntityId(canonical, "company"),
+			name: title,
 		};
 	if (entity?.kind === "article")
 		return {
@@ -51,9 +67,9 @@ export function pageStructuredData({
 			author,
 			datePublished: entity.date.toISOString(),
 			dateModified: (entity.updated ?? entity.date).toISOString(),
-			...(entity.projectPaths.length && {
-				about: entity.projectPaths.map((projectPath) => ({
-					"@id": new URL(`${projectPath}#project`, origin).href,
+			...(entity.hubs.length && {
+				about: entity.hubs.map((hub) => ({
+					"@id": hubEntityId(new URL(hub.path, origin), hub.kind),
 				})),
 			}),
 		};

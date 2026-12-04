@@ -50,7 +50,7 @@ The Actions workflow runs type checks, a static build, isolated content integrat
 
 Default build settings: `SITE_URL=https://rikardekstam.com`, `SITE_INDEXABLE=false`. Vercel production always uses the permanent origin. A local build may override the origin with `SITE_URL`; Vercel previews remain unindexed. Noindex controls search indexing, not access; do not put private content in a public build.
 
-The static sitemap lists populated collections and public detail pages only. Empty index routes keep their normal empty-state pages, but they are excluded from the sitemap. Project hubs and journal articles expose JSON-LD from their published page data; scripts are not required to read content or follow links. Builds with `SITE_INDEXABLE=false` still generate the sitemap files, but `robots.txt` only advertises them when indexing is enabled.
+The static sitemap lists populated collections and public detail pages only. Empty index routes keep their normal empty-state pages, but they are excluded from the sitemap. Project and company hubs and journal articles expose JSON-LD from their published page data; scripts are not required to read content or follow links. Builds with `SITE_INDEXABLE=false` still generate the sitemap files, but `robots.txt` only advertises them when indexing is enabled.
 
 ## Launch on rikardekstam.com
 
