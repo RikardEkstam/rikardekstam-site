@@ -9,6 +9,7 @@ import "../styles/colours.css";
 import "../styles/global.css";
 import "../styles/reference.css";
 import { site } from "../config";
+import { pageStructuredData, serializeStructuredData, type PageEntity } from "../lib/structured-data";
 import { publishedContent } from "../lib/content";
 import AccentSelector from "../components/AccentSelector.astro";
 import Stripes from "../components/Stripes.astro";
@@ -19,6 +20,7 @@ interface Props {
   article?: boolean;
   date?: Date;
   noindex?: boolean;
+  entity?: PageEntity;
 }
 const {
   title,
@@ -26,12 +28,14 @@ const {
   article = false,
   date,
   noindex = false,
+  entity,
 } = Astro.props;
 const { projects, journal, companies, ip, entries } = await publishedContent();
 const hasFeed = entries.length > 0;
 const path = Astro.url.pathname;
 const pageTitle = title ? `${title} — Rikard Ekstam` : site.title;
 const canonical = new URL(path, Astro.site);
+const structuredData = pageStructuredData({ canonical, path, title: title ?? site.title, description, entity, noindex });
 const nav = [
   { href: "/", label: "Home" },
   ...(projects.length
@@ -96,6 +100,7 @@ const nav = [
         href="/rss.xml"
       />
     )}
+    {structuredData && <script type="application/ld+json" set:html={serializeStructuredData(structuredData)} />}
     <Analytics />
   </head>
   <body class:list={{ "reference-home": path === "/" }}>

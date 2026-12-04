@@ -5,14 +5,7 @@ import { test } from "node:test";
 import { withSiteFixture } from "./site-fixture.mjs";
 
 const origin = "https://test.example";
-const permanentPages = [
-	"/",
-	"/about/",
-	"/companies/",
-	"/ip/",
-	"/journal/",
-	"/projects/",
-];
+const permanentPages = ["/", "/about/"];
 const samples = [
 	{
 		collection: "projects",
@@ -38,7 +31,7 @@ const samples = [
 const locations = (xml) =>
 	Array.from(xml.matchAll(/<loc>(.*?)<\/loc>/g), ([, url]) => url);
 
-test("sitemap lists existing index pages when optional collections are empty", async () =>
+test("sitemap omits empty collections and preserves their noindex pages", async () =>
 	withSiteFixture(async ({ dist, put, build }) => {
 		const read = (file) => readFile(join(dist, file), "utf8");
 		const assertRoutes = async (detailPages) => {
@@ -72,10 +65,16 @@ test("sitemap lists existing index pages when optional collections are empty", a
 			}
 			await build({ SITE_INDEXABLE: "true" });
 			await assertRoutes(
-				samples.filter((item) => item !== empty).map(({ path }) => path),
+				samples
+					.filter((item) => item !== empty)
+					.flatMap(({ path }) => [path, `/${path.split("/")[1]}/`]),
 			);
 			await assert.rejects(
 				access(join(dist, empty.path.slice(1), "index.html")),
+			);
+			assert.match(
+				await read(`${empty.path.split("/")[1]}/index.html`),
+				/name="robots" content="noindex, nofollow"/,
 			);
 			assert.match(
 				await read("robots.txt"),

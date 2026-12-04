@@ -16,6 +16,7 @@ const toc = headings.filter((h) => h.depth === 2 || h.depth === 3);
   description={article.data.description}
   article
   date={article.data.date}
+  entity={{ kind: "article", date: article.data.date, updated: article.data.updated, projectPaths: hubs.filter((hub) => hub.collection === "projects").map(hubUrl) }}
 >
   <div class="page-wrap interior">
     <a class="back-link" href="/journal/">
