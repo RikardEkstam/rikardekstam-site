@@ -46,7 +46,7 @@ The secondary-page illustrative workspace image is from [Unsplash](https://unspl
 
 Repository: public `RikardEkstam/rikardekstam-site`; branch `main`, as created by the owner. The initial Vercel releases were uploaded directly. The existing Vercel project is now connected to this repository; use the Astro preset, Node 26, install command `npm ci`, build command `npm run build`, output `dist`. Once connected and configured, non-main branches can create previews and main can publish the temporary production address.
 
-The Actions workflow runs type checks, a static build, isolated content integration tests and Chromium browser tests. Configure its `verify` check as required on main when repository settings are available. Verify the Vercel Git connection before relying on automatic deployments; no deployment token belongs in this repo.
+The Actions workflow runs type checks, a static build, isolated content integration tests and Chromium browser tests, including the [public accessibility journeys](docs/website-accessibility.md). Configure its `verify` check as required on main when repository settings are available. Verify the Vercel Git connection before relying on automatic deployments; no deployment token belongs in this repo.
 
 Default build settings: `SITE_URL=https://rikardekstam.com`, `SITE_INDEXABLE=false`. Vercel production always uses the permanent origin. A local build may override the origin with `SITE_URL`; Vercel previews remain unindexed. Noindex controls search indexing, not access; do not put private content in a public build.
 

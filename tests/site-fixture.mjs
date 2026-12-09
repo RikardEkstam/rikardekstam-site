@@ -7,7 +7,10 @@ const exec = promisify(execFile);
 const root = resolve(import.meta.dirname, "..");
 const content = join(root, "src", "content");
 
-export async function withSiteFixture(use) {
+export async function withSiteFixture(
+	use,
+	{ includeProjectContent = false } = {},
+) {
 	// Stay under the repository so Node can resolve its installed dependencies.
 	const dir = await mkdtemp(join(root, ".test-site-"));
 	try {
@@ -20,7 +23,7 @@ export async function withSiteFixture(use) {
 		]) {
 			await cp(join(root, file), join(dir, file), {
 				recursive: true,
-				filter: (source) => source !== content,
+				filter: (source) => includeProjectContent || source !== content,
 			});
 		}
 		for (const collection of ["projects", "companies", "ip", "entries"]) {
