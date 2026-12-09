@@ -4,6 +4,16 @@ import { join } from "node:path";
 import { test } from "node:test";
 import { addPublishedContent, withSiteFixture } from "./site-fixture.mjs";
 
+function sectionLinks(html, id) {
+	const section = html.match(
+		new RegExp(`<section id="${id}"[^>]*>(.*?)</section>`, "s"),
+	)?.[1];
+	assert.ok(section, `Missing ${id} section`);
+	return [...section.matchAll(/<a\b[^>]* href="([^"]+)"/g)].map(
+		([, href]) => href,
+	);
+}
+
 // Full Astro integration: deliberately isolated fixtures, never publish real data.
 test("all entry types and mixed draft relations render safely across hub views", async () =>
 	withSiteFixture(async ({ dist, put, build }) => {
@@ -95,6 +105,9 @@ test("all entry types and mixed draft relations render safely across hub views",
 		assert.equal((company.match(/id="update-test-video"/g) || []).length, 1);
 		assert.match(company, /My Role &amp; Focus/);
 		assert.match(company, /id="featured-content"/);
+		assert.deepEqual(sectionLinks(company, "featured-content"), [
+			"https://www.youtube.com/watch?v=AAAAAAAAAAA",
+		]);
 		assert.match(company, /id="milestones"/);
 		assert.match(company, /href="https:\/\/example\.com\/company"/);
 		assert.match(company, /Developed by this company/);
@@ -161,6 +174,59 @@ test("all entry types and mixed draft relations render safely across hub views",
 			"---\ntitle: Broken video\ndescription: Missing URL\ntype: video\ndate: 2026-01-05\ndraft: false\n---\nBroken.",
 		);
 		await assert.rejects(build(), (error) => error.code === 1);
+	}));
+
+test("project and company features preserve editorial order, inline anchors and canonical articles", async () =>
+	withSiteFixture(async ({ dist, put, build }) => {
+		await addPublishedContent(put);
+		const publishedFeatures = "[test-update, test-update, test-article]";
+		await put(
+			"projects",
+			"test-project.md",
+			`---\ntitle: Published test project\ndescription: A test project\nstatus: building\ncompanyRelations: [{company: test-company, role: developed-by}]\nfeaturedEntries: ${publishedFeatures}\ndraft: false\n---\n`,
+		);
+		await put(
+			"projects",
+			"video-fallback.md",
+			"---\ntitle: Video fallback project\ndescription: A project without explicit features\nstatus: building\nepisodes: [video-episode, video-episode, test-article]\ndraft: false\n---\n",
+		);
+		await put(
+			"companies",
+			"test-company.md",
+			`---\ntitle: Published test company\ndescription: A test company\nstatus: active\nkind: legal-entity\npersonalRole: Developer\nfeaturedEntries: ${publishedFeatures}\ndraft: false\n---\n`,
+		);
+		await put(
+			"entries",
+			"video-episode.md",
+			"---\ntitle: External episode\ndescription: Video fixture\ntype: video\ndate: 2026-01-05\ndraft: false\nexternalUrl: https://youtu.be/AAAAAAAAAAA\nprojects: [video-fallback]\n---\n",
+		);
+		await put(
+			"entries",
+			"test-article.mdx",
+			"---\ntype: article\ntitle: Published test article\ndescription: Article description\ndate: 2026-01-01\ndraft: false\nprojects: [test-project, video-fallback]\n---\n## Article body\n\nArticle text.",
+		);
+		await build();
+		for (const path of ["projects/test-project", "companies/test-company"]) {
+			const html = await readFile(join(dist, path, "index.html"), "utf8");
+			assert.deepEqual(sectionLinks(html, "featured-content"), [
+				"#update-test-update",
+				"/journal/test-article/",
+			]);
+			const anchor = html.match(
+				/<article id="update-test-update"[^>]*>(.*?)<\/article>/s,
+			);
+			assert.match(anchor?.[1] ?? "", /Update body marker/);
+		}
+		const fallback = await readFile(
+			join(dist, "projects/video-fallback/index.html"),
+			"utf8",
+		);
+		assert.deepEqual(sectionLinks(fallback, "featured-content"), [
+			"https://youtu.be/AAAAAAAAAAA",
+		]);
+		assert.deepEqual(sectionLinks(fallback, "episodes"), [
+			"https://youtu.be/AAAAAAAAAAA",
+		]);
 	}));
 
 test("legacy singular project references are rejected rather than silently published", async () =>

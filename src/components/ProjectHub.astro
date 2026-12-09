@@ -5,6 +5,7 @@ import Base from "../layouts/Base.astro";
 import SectionTitle from "./SectionTitle.astro";
 import Stripes from "./Stripes.astro";
 import { entryUrl, formatDate, hubUrl, relatedHubRoles, type Hub, type Entry } from "../lib/content";
+import { hasInlineUpdate, hubFeaturedHref, hubJournalAnchor, selectHubEntries } from "../lib/hub-journal";
 
 interface Props {
   hub: CollectionEntry<"projects">;
@@ -18,10 +19,8 @@ const { Content } = await render(hub);
 const find = (id: string) => entries.find(entry => entry.id === id);
 const intro = data.introVideo && find(data.introVideo.id);
 const introVideo = intro?.data.type === "video" ? intro : undefined;
-const episodes = [...new Set(data.episodes.map(ref => ref.id))]
-  .map(find).filter((entry): entry is Entry => entry?.data.type === "video");
-const selected = [...new Set(data.featuredEntries.map(ref => ref.id))]
-  .map(find).filter((entry): entry is Entry => Boolean(entry));
+const episodes = selectHubEntries(data.episodes, entries).filter(entry => entry.data.type === "video");
+const selected = selectHubEntries(data.featuredEntries, entries);
 const featured = selected.length ? selected : episodes.slice(0, 3);
 const orderedFeatured = [...featured].sort((a, b) => Number(b.data.type === "video") - Number(a.data.type === "video"));
 const asymmetrical = selected.length > 0 && orderedFeatured.length === 3 && orderedFeatured[0]?.data.type === "video";
@@ -29,7 +28,7 @@ const labels = { article: "Article", video: "Video", short: "Short", post: "Upda
 const statuses = { exploring: "Exploring", building: "In progress", released: "Released", paused: "Paused" };
 const rendered = await Promise.all(entries.map(async entry => ({
   entry,
-  Body: entry.data.type === "post" && entry.body?.trim() ? (await render(entry)).Content : undefined,
+  Body: hasInlineUpdate(entry) ? (await render(entry)).Content : undefined,
 })));
 const hasLessons = data.outcomes.length > 0 || data.lessons.length > 0;
 const hasProgress = data.progress.length > 0 || data.milestones.length > 0;
@@ -40,7 +39,6 @@ const navigation = [
   { id: "resources", label: "Resources", show: data.resources.length > 0 },
   { id: "progress", label: "Progress", show: hasProgress },
 ].filter(item => item.show);
-const featuredUrl = (entry: Entry) => entry.data.type === "post" ? "#update-" + entry.id : entryUrl(entry);
 ---
 <Base title={data.title} description={data.description} entity={{ kind: "project", status: statuses[data.status] }}>
   <div class="project-hub reference-canvas">
@@ -86,7 +84,7 @@ const featuredUrl = (entry: Entry) => entry.data.type === "post" ? "#update-" + 
       {orderedFeatured.length > 0 && <section id="featured-content">
         <SectionTitle title="Featured content" />
         <div class:list={["hub-featured", { "hub-featured-asymmetric": asymmetrical }]}>
-          {orderedFeatured.map(entry => <a class="hub-feature-card" href={featuredUrl(entry)}>
+          {orderedFeatured.map(entry => <a class="hub-feature-card" href={hubFeaturedHref(entry)}>
             {entry.data.image && <img src={entry.data.image} alt={entry.data.imageAlt ?? ""} width="640" height="400" loading="lazy" />}
             <div><p class="eyebrow">{labels[entry.data.type]}</p><h3>{entry.data.title}</h3><p>{entry.data.description}</p><span aria-hidden="true">→</span></div>
           </a>)}
@@ -99,11 +97,11 @@ const featuredUrl = (entry: Entry) => entry.data.type === "post" ? "#update-" + 
       {rendered.length > 0 && <section id="journal">
         <SectionTitle title="From the journal" />
         <div class="hub-journal">
-          {rendered.map(({entry, Body}) => <article id={"update-" + entry.id} class="hub-journal-row">
+          {rendered.map(({entry, Body}) => <article id={hubJournalAnchor(entry)} class="hub-journal-row">
             <div class="hub-journal-summary">
               {entry.data.image && <img src={entry.data.image} alt={entry.data.imageAlt ?? ""} width="320" height="180" loading="lazy" />}
               <div><p class="eyebrow">{labels[entry.data.type]}</p>
-                <h3>{entry.data.type === "post" ? <a href={entry.data.externalUrl || "#" + "update-" + entry.id}>{entry.data.title}</a> : <a href={entryUrl(entry)}>{entry.data.title} <span class="hub-link-arrow" aria-hidden="true">→</span></a>}</h3>
+                <h3>{entry.data.type === "post" ? <a href={entry.data.externalUrl || hubFeaturedHref(entry)}>{entry.data.title}</a> : <a href={entryUrl(entry)}>{entry.data.title} <span class="hub-link-arrow" aria-hidden="true">→</span></a>}</h3>
                 <p>{entry.data.description}</p>
               </div>
               <time datetime={entry.data.date.toISOString()}>{formatDate(entry.data.date)}</time>
