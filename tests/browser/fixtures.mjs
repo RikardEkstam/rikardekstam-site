@@ -42,6 +42,25 @@ export const test = base.extend({
 	baseURL: async ({ fixtureURL }, use) => use(fixtureURL),
 });
 
+// Test the real visitor journeys rather than the synthetic layout fixtures.
+// The production content rules still filter drafts; the isolated build stays noindex.
+export const publicSiteTest = base.extend({
+	publicSiteURL: [
+		// biome-ignore lint/correctness/noEmptyPattern: Playwright requires fixture argument destructuring.
+		async ({}, use) => {
+			await withSiteFixture(
+				async ({ dist, build }) => {
+					await build({ DESIGN_PREVIEW: "false" });
+					await serve(dist, use);
+				},
+				{ includeProjectContent: true },
+			);
+		},
+		{ scope: "worker", timeout: 60000 },
+	],
+	baseURL: async ({ publicSiteURL }, use) => use(publicSiteURL),
+});
+
 // These pages exist only in the temporary production-mode test build.
 async function addDesignContractContent(put) {
 	await put(
