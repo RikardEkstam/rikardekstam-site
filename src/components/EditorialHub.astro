@@ -2,6 +2,7 @@
 import { render, type CollectionEntry } from "astro:content";
 import Base from "../layouts/Base.astro";
 import { entryUrl, formatDate, type Entry, type Hub } from "../lib/content";
+import { hasInlineUpdate, hubFeaturedHref, hubJournalAnchor, selectHubEntries } from "../lib/hub-journal";
 import EditorialRelated from "./EditorialRelated.astro";
 import SectionTitle from "./SectionTitle.astro";
 import Stripes from "./Stripes.astro";
@@ -18,14 +19,11 @@ const ip = hub.collection === "ip" ? hub.data : undefined;
 const overviewTitle = company ? "The Company" : "The IP";
 const { Content } = await render(hub);
 const relatedTitle = related.some(item => item.collection !== "projects") ? "Related Work" : "Related Projects";
-const publishedEntries = new Map(entries.map(entry => [entry.id, entry]));
-const featured = [...new Set(data.featuredEntries.map(({ id }) => id))]
-  .flatMap(id => publishedEntries.get(id) ?? []);
+const featured = selectHubEntries(data.featuredEntries, entries);
 const journal = await Promise.all(entries.map(async entry => ({
   entry,
-  Update: entry.data.type === "post" && entry.body?.trim() ? (await render(entry)).Content : undefined,
+  Update: hasInlineUpdate(entry) ? (await render(entry)).Content : undefined,
 })));
-const entryLink = (entry: Entry) => entry.data.type === "post" ? `#update-${entry.id}` : entryUrl(entry);
 const navigation = [
   { id: "overview", label: overviewTitle, show: true },
   { id: "related", label: relatedTitle, show: !!company && related.length > 0 },
@@ -83,7 +81,7 @@ const navigation = [
     {featured.length > 0 && <section id="featured-content">
       <SectionTitle title="Featured Content" />
       <div class:list={["hub-cards", { "hub-cards-pair": featured.length > 1 }]}>
-        {featured.map(entry => <a class="hub-card" href={entryLink(entry)}>
+        {featured.map(entry => <a class="hub-card" href={hubFeaturedHref(entry)}>
           {entry.data.image && <img src={entry.data.image} alt={entry.data.imageAlt ?? ""} width="640" height="400" loading="lazy" />}
           <h3>{entry.data.title}</h3>
           <p>{entry.data.description}</p>
@@ -92,7 +90,7 @@ const navigation = [
     </section>}
     {journal.length > 0 && <section id="journal">
       <SectionTitle title="From the Journal" />
-      {journal.map(({ entry, Update }) => <article id={`update-${entry.id}`} class="hub-panel hub-row">
+      {journal.map(({ entry, Update }) => <article id={hubJournalAnchor(entry)} class="hub-panel hub-row">
         <time datetime={entry.data.date.toISOString()}>{formatDate(entry.data.date)}</time>
         <h3>{entry.data.type === "post" ? entry.data.title : <a href={entryUrl(entry)}>{entry.data.title} ↗</a>}</h3>
         {Update ? <div class="prose"><Update /></div> : <p>{entry.data.description}</p>}
