@@ -36,7 +36,7 @@ Migration: move journal files to entries, add type: article and replace project 
 
 ## Initial content
 
-The reference project and company names appear only as explicitly labelled design examples in the temporary preview. Set DESIGN_PREVIEW=false to hide them. SITE_INDEXABLE=true always hides them. They are not content collection entries, never appear in RSS, and their buttons explain that they are examples. About copy is introductory draft copy; review it before permanent-domain launch. Contact currently points to the verified public GitHub profile, with no inferred personal email address.
+The reference project and company names appear only as explicitly labelled design examples in the temporary preview. Set DESIGN_PREVIEW=false to hide them. SITE_INDEXABLE=true always hides them. They are not content collection entries, never appear in RSS, and their buttons explain that they are examples. About copy is introductory draft copy; review it before permanent-domain launch. The homepage and navigation lead to the contact choices on About (`/about/#contact`): frontend and product enquiries go through Tricera Operations, and company-building or partnership enquiries through Holon Holding. GitHub is a secondary professional reference; no public email address is exposed.
 
 The homepage uses generated artwork matching the supplied reference: a warm workshop, plant, homelab, spacecraft, notebook, landscape and gear. The image sheet is optimized to WebP and displayed as CSS crops. The original generated PNG remains outside the repository.
 
